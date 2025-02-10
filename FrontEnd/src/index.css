@@ -1,1 +1,235 @@
-/* */
+/* Default (Light Mode) Variables */
+:root {
+    --bg-color: #dcdcd1bc; /* Soft light gray background */
+    --text-color: rgb(50, 50, 50); /* Darker text color for readability */
+    --button-bg: #72b074fa; /* Soft green background for buttons */
+    --button-text: white; /* White button text */
+    --input-bg: #dcdcd1; /* Light input background */
+    --input-text: rgb(220, 220, 220); /* Dark input text */
+    --input-border: linear-gradient(to top, #37ecba 0%, #72afd3 100%); /* Light input border */
+    --button-shadow: linear-gradient(to top, #37ecba 0%, #72afd3 100%);
+}
+/* Dark Mode Variables */
+.dark-mode {
+    --bg-color: rgb(34, 34, 51); /* Dark purplish-blue background */
+    --text-color: rgb(220, 220, 220); /* Light gray text for readability */
+    --button-bg: #8e44ad; /* Dark purple button background */
+    --button-text: white; /* White button text */
+    --input-bg: #2c3e50; /* Darker input background */
+    --input-text: rgb(220, 220, 220); /* Light gray input text */
+    --input-border: linear-gradient(-45deg, #9b59b6, #3498db); /* Darker input border */
+    --button-shadow: linear-gradient(-45deg, #9b59b6, #3498db); /* Purple-blue shadow */
+}
+
+/* Example usage in the body */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s ease;
+}
+
+/* Container for logo and title */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    margin-top: 70px;
+}
+
+/* Styling for logo image */
+.web-logo {
+    width: 200px;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Title text styling */
+.title-text {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 50px;
+}
+
+/* Footer text styling */
+.footer-text {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-align: center;
+    margin-top: 20px;
+    font-size: small;
+}
+
+
+/* Input and Output layout */
+.input-output {
+    display: flex;
+    flex-direction: row; /* Keep input and output side by side */
+    align-items: flex-start; /* Align input and output at the top */
+    justify-content: center; /* Center horizontally */
+    gap: 100px; /* Space between input and output */
+    margin-top: 50px;
+}
+
+/* Input box container */
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Output container with gradient blur shadow */
+.output-container {
+    width: 500px; /* Fixed width */
+    height: 200px; /* Fixed height */
+    resize: none; /* Prevent resizing */
+    border: 3px solid var(--input-border); /* Make sure border is visible */
+    border-radius: 4px;
+    background-color: var(--input-bg);
+    padding: 10px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column; /* Stack input and button vertically */
+    align-items: center; /* Center input and button */
+    justify-content: center;
+}
+
+/* Spam text box with gradient blur shadow effect */
+.spamText {
+    width: 500px; /* Fixed width */
+    height: 200px; /* Fixed height */
+    resize: none; /* Prevent resizing */
+    color: var(--text-color);
+    padding: 10px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 16px;
+    border: 1px var(--input-border);
+    border-radius: 2px;
+    background-color: var(--input-bg);
+
+}
+
+/* Enter button styling */
+.enter-button {
+    position: relative;
+    margin-top: 20px; /* Spacing below input box */
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    padding: 15px 32px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, scale 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    width: 200px; 
+    text-align: center;
+    z-index: 1;
+}
+
+/* Shadow using pseudo-element */
+.enter-button::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: -8px;
+    right: -8px;
+    bottom: -7px;
+    background-image: var(--button-shadow); /* Gradient colors */
+    z-index: -10; /* Place the gradient behind the button */
+    border-radius: 10px;
+    opacity: 0.8; /* Subtle shadow effect */
+}
+
+.enter-button::after {
+    content: "";
+    z-index: -1;
+    position: absolute;
+    inset: 0;
+    background:  var(--button-shadow);
+    filter: blur(20px);
+}
+
+/* Hover effect for the button */
+.enter-button:hover {
+    color: rgb(220, 220, 220); /* Change text color on hover */
+    scale: 1.04;
+}
+
+.enter-button:active::before {
+    scale: 0.94;
+}
+
+
+
+  
+.switch {
+    font-size: 17px;
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    z-index: 1;
+    display: inline-block;
+    width: 120px;  /* Increased width to accommodate larger icons */
+    height: 50px;  /* Increased height */
+    border-radius: 30px;
+}
+
+.input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.sun {
+    position: absolute;
+    top: 14px;  /* Adjusted positioning */
+    left: 80px; /* Adjusted positioning */
+    z-index: 1;
+    transform: scale(1.6);  /* Size scaling */
+}
+
+.moon {
+    position: absolute;
+    top: 14px;  /* Adjusted positioning */
+    left: 15px;  /* Adjusted positioning */
+    z-index: 1;
+    transform: scale(1.6);  /* Size scaling */
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #73C0FC;
+    transition: .4s;
+    border-radius: 30px;
+    width: 100%;  
+    height: 100%; 
+}
+
+.slider::before {
+    position: absolute;
+    content: "";
+    height: 40px;
+    width: 40px;
+    border-radius: 24px;
+    left: 5px;
+    bottom: 5px;
+    z-index: 9999;
+    background-color: #ffffff;
+    transition: .4s;
+}
+  
+
+.input:checked + .slider:before {
+    transform: translateX(66px);
+}
+
+input:checked + .slider {
+    background-color: #183153;
+}
