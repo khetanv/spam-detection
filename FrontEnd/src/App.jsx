@@ -3,13 +3,13 @@ import Title from './Title.jsx'
 import DarkMode from './darkMode.jsx'
 import Footer from './Footer.jsx'
 import InputOutput from './InputOutput.jsx'
+//import Input from './Input.jsx'
 
 import './App.css'
 import './index.css'
 
 function App() {
-  //const [count, setCount] = useState(0)
-
+  
   return (
     <>
       <DarkMode />
