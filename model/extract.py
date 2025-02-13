@@ -1,3 +1,7 @@
+# reads data from legitimate_user_tweets and content_polluters_tweets into python
+# change this to read them in from my English only datasets
+# (the above a note for personal understanding that i will remove - joe)
+
 import re
 import csv
 
