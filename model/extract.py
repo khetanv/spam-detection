@@ -1,0 +1,22 @@
+import re
+import csv
+
+data = []
+
+with open("data/legitimate_users_tweets.txt", encoding="utf-8") as ham:
+    for x in range(600000):
+        line = ham.readline()
+        results = re.split("	", line)
+        data.append([results[2], 0])
+
+with open("data/content_polluters_tweets.txt", encoding="utf-8") as spam:
+    for x in range(120000):
+        line = spam.readline()
+        results = re.split("	", line)
+        data.append([results[2], 1])
+        
+
+with open("data/raw_data.csv", 'w', newline = "", encoding="utf-8") as file:
+    writer = csv.writer(file)
+    writer.writerows(data)
+
