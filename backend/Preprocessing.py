@@ -1,10 +1,12 @@
 import nltk
 import string
+import sklearn
 from nltk.corpus import stopwords
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 # Download necessary resources for nltk preprocessing
 nltk.download('punkt')
+nltk.download('punkt_tab')
 nltk.download('stopwords')
 
 
