@@ -9,19 +9,19 @@ import random
 
 data = []
 
-with open("model/data/legitimate_users_tweets.txt", encoding="utf-8") as ham:
+with open("model/data/legitimate_english_tweets.txt", encoding="utf-8") as ham:
     for x in range(300000):
         line = ham.readline()
         results = re.split("	", line)
         data.append([results[2], 0])
 
-with open("model/data/content_polluters_tweets.txt", encoding="utf-8") as spam:
+with open("model/data/english_spam_tweets.txt", encoding="utf-8") as spam:
     for x in range(60000):
         line = spam.readline()
         results = re.split("	", line)
         data.append([results[2], 1])
         
-random.shuffle(data)
+random.Random(4).shuffle(data)
 with open("model/data/raw_data.csv", 'w', newline = "", encoding="utf-8") as file:
     writer = csv.writer(file)
     writer.writerows(data)
