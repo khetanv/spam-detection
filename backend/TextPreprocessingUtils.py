@@ -71,4 +71,4 @@ def vectorize_text_data(input_csv, output_train_file="train_data.csv", output_te
 
 
 if __name__ == "__main__":
-    vectorize_text_data("raw_data.csv", "train_data.csv", "test_data.csv")
+    vectorize_text_data("model/data/raw_data.csv", "model/data/train_data.csv", "model/data/test_data.csv")
