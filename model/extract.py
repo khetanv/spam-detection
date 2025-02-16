@@ -20,7 +20,7 @@ with open("model/data/english_spam_tweets.txt", encoding="utf-8") as spam:
         results = re.split("	", line)
         data.append([results[2], 1])
         
-random.shuffle(data)
+random.Random(4).shuffle(data)
 with open("model/data/raw_data.csv", 'w', newline = "", encoding="utf-8") as file:
     writer = csv.writer(file)
     writer.writerows(data)
