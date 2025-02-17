@@ -39,13 +39,13 @@ def vectorize_text_data(input_csv, output_train_file="train_data.csv", output_te
     df = pd.read_csv(input_csv)
 
     df = pd.read_csv(input_csv, header=None)
-    df.columns = ['message', 'label']
+    df.columns = ['message', 'spam_label']
     print("Preprocessing text data...")
     df['processed_message'] = df['message'].apply(preprocess_text)
 
     print("Splitting data into training and testing sets...")
     X_train, X_test, y_train, y_test = train_test_split(
-        df['processed_message'], df['label'], test_size=0.2, random_state=42
+        df['processed_message'], df['spam_label'], test_size=0.2, random_state=42
     )
 
     # Initialize the TF-IDF Vectorizer
@@ -59,12 +59,12 @@ def vectorize_text_data(input_csv, output_train_file="train_data.csv", output_te
     # Save the Train/Test Data to CSV
     print(f"Saving training data to {output_train_file}...")
     train_df = pd.DataFrame(X_train_tfidf.toarray(), columns=tfidf_vectorizer.get_feature_names_out())
-    train_df['label'] = y_train.reset_index(drop=True)
+    train_df['spam_label'] = y_train.reset_index(drop=True)
     train_df.to_csv(output_train_file, index=False)
 
     print(f"Saving testing data to {output_test_file}...")
     test_df = pd.DataFrame(X_test_tfidf.toarray(), columns=tfidf_vectorizer.get_feature_names_out())
-    test_df['label'] = y_test.reset_index(drop=True)
+    test_df['spam_label'] = y_test.reset_index(drop=True)
     test_df.to_csv(output_test_file, index=False)
 
     print("TF-IDF vectorization completed, and data saved successfully!")
