@@ -1,6 +1,9 @@
 # Project Overview
 This project is developed as part of the SwEng 2025 module (CSU22013-CSU33013) with Microsoft.
-Project progress and information is available at https://www.notion.so/Group-11-SOFTWARE-ENGINEERING-1890d41a6f3c80609105dd322af866dd .
+
+
+Project progress and management information is available at 
+https://www.notion.soGroup-11-SOFTWARE-ENGINEERING-1890d41a6f3c80609105dd322af866dd .
 
 Team Members:
 - Elizabeth O'Sullivan (team lead/ documentation)
@@ -9,6 +12,51 @@ Team Members:
 - Arnav Sanghi (Frontend Team Lead)
 - Joe Reidy (NLP team - Joint lead)
 - Lukas Anderson (NLP team - Joint lead)
+
+# Manual Setup Guide
+# Backend Setup
+Ensure Prerequisites:
+Install Python 3.8+ and pip on your system.
+Install Flask and necessary dependencies.
+
+Check if Python and pip are installed:
+python --version
+pip --version
+
+Navigate to Backend Directory:
+cd backend
+
+Create a Virtual Environment (Recommended):
+python -m venv venv
+source venv/bin/activate   # On Windows, use: venv\Scripts\activate
+
+Install Dependencies:
+pip install -r requirements.txt
+
+Run the Backend Server:
+python app.py
+
+The backend server should now be running at http://localhost:5000 (or your configured port).
+
+
+# Frontend Setup
+Ensure Prerequisites:
+Install Node.js (version 16+) and npm.
+
+Check if Node.js and npm are installed:
+node -v
+npm -v
+
+Navigate to Frontend Directory:
+cd frontend
+
+Install Dependencies:
+npm install
+
+Start the Frontend Development Server:
+npm start
+
+The frontend application should now be running at http://localhost:3000.
 
 
 # Dataset Documentation
