@@ -13,8 +13,9 @@ Team Members:
 - Joe Reidy (NLP team - Joint lead)
 - Lukas Anderson (NLP team - Joint lead)
 
-# Manual Setup Guide
+# Manual Setup Guide 
 # Backend Setup
+
 Ensure Prerequisites:
 Install Python 3.8+ and pip on your system.
 Install Flask and necessary dependencies.
