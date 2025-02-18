@@ -1,9 +1,9 @@
 import pandas as pd
 
-print ("Reading csv file...")
-test_data = pd.read_csv("model/data/test_data.csv")
+from backend.TextPreprocessingUtils import vectorize_text_data
 
-for x in range(test_data.shape[1]):
-    tfidf_score = test_data.iloc(0,x)
-    if (tfidf_score > 0.0):
-        print(test_data.columns[x])
+train, test = vectorize_text_data("model/data/raw_data.csv")
+print(train)
+print(test)
+
+
