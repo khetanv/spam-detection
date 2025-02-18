@@ -25,16 +25,20 @@ python --version
 pip --version
 
 Navigate to Backend Directory:
+
 cd backend
 
 Create a Virtual Environment (Recommended):
+
 python -m venv venv
 source venv/bin/activate   # On Windows, use: venv\Scripts\activate
 
 Install Dependencies:
+
 pip install -r requirements.txt
 
 Run the Backend Server:
+
 python app.py
 
 The backend server should now be running at http://localhost:5000 (or your configured port).
@@ -42,20 +46,25 @@ The backend server should now be running at http://localhost:5000 (or your confi
 
 # Frontend Setup
 Ensure Prerequisites:
+
 Install Node.js (version 16+) and npm.
 
 Check if Node.js and npm are installed:
+
 node -v
 npm -v
 
 Navigate to Frontend Directory:
+
 cd frontend
 
 Install Dependencies:
+
 npm install
 
 Start the Frontend Development Server:
-npm start
+
+npm run dev
 
 The frontend application should now be running at http://localhost:3000.
 
