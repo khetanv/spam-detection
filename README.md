@@ -3,7 +3,7 @@ This project is developed as part of the SwEng 2025 module (CSU22013-CSU33013) w
 
 
 Project progress and management information is available at 
-https://www.notion.soGroup-11-SOFTWARE-ENGINEERING-1890d41a6f3c80609105dd322af866dd .
+https://drive.google.com/file/d/16jGH2jPBRk5PMwwfB6-nO_qhNElHZ1FG/view?usp=sharing.
 
 Team Members:
 - Elizabeth O'Sullivan (team lead/ documentation)
