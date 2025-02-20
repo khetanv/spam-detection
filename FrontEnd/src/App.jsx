@@ -3,6 +3,7 @@ import Title from './Title.jsx'
 import DarkMode from './darkMode.jsx'
 import Footer from './Footer.jsx'
 import InputOutput from './InputOutput.jsx'
+import Background from './Background-Ovals.jsx'
 //import Input from './Input.jsx'
 
 import './App.css'
@@ -12,6 +13,7 @@ function App() {
   
   return (
     <>
+      <Background />
       <DarkMode />
       <Title />
       <InputOutput />
