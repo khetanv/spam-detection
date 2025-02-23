@@ -1,12 +1,8 @@
 from flask import Flask, request, jsonify, requests
 from flask_cors import CORS
-<<<<<<< Updated upstream
-from Preprocessing import testcase  # Import the function here
-=======
 from backend.Preprocessing import preprocess_and_vectorize  # Import the function here
 import subprocess
 import json
->>>>>>> Stashed changes
 
 app = Flask(__name__)
 CORS(app)
@@ -20,7 +16,7 @@ def process_data():
         return jsonify({"error": "No text provided"}), 400
 
     try:
-        result = testcase(data['text'])
+        result = preprocess_and_vectorize(data['text'])
         return jsonify(result)
     except Exception as e:
         return jsonify({"error": str(e)}), 500
