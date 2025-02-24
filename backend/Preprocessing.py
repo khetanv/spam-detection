@@ -1,3 +1,4 @@
+import joblib
 import nltk
 import string
 import sklearn
@@ -11,14 +12,12 @@ nltk.download('punkt')
 nltk.download('punkt_tab')
 nltk.download('stopwords')
 
+vectorizer = joblib.load("../model/tfidf_vectorizer.pkl")
+
 
 def preprocess_and_vectorize(text):
-    preprocess_text(text)
+    processed_text = preprocess_text(text)
     # Use the entire sentence for TF-IDF vectorization
-    vectorizer = TfidfVectorizer()
-    vectorized_data = vectorizer.fit_transform([text])
+    vectorized_data = vectorizer.transform([processed_text]).toarray()  # Convert to NumPy array
 
-    return {
-        "feature_names": vectorizer.get_feature_names_out(),
-        "tfidf_matrix": vectorized_data.toarray(),
-    }
+    return vectorized_data

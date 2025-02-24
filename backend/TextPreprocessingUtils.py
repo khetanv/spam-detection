@@ -50,7 +50,7 @@ def vectorize_text_data(data_csv_path):
     tfidf_vectorizer = TfidfVectorizer(max_features=10000, min_df=5, max_df=0.7)
     csr_embed = tfidf_vectorizer.fit_transform(df['processed_message'])     # The vectorizer saves to a csr martix (sparse)
 
-    joblib.dump(tfidf_vectorizer, "tfidf_vectorizer.pkl")
+    joblib.dump(tfidf_vectorizer, "../model/tfidf_vectorizer.pkl")
     print("TF-IDF Vectorizer saved as 'tfidf_vectorizer.pkl'.")
 
     df_embed = pd.DataFrame.sparse.from_spmatrix(csr_embed)     # Create dataframe from sparse matrix
