@@ -134,26 +134,23 @@ body {
     border: 1px var(--input-border);
     border-radius: 2px;
     background-color: var(--input-bg);
-
 }
 
 /* Enter button styling */
 .enter-button {
     position: relative;
-    margin-top: 20px; /* Spacing below input box */
+    z-index: 1;
+    width: 100%; 
+    height: 100%;
+    margin-top: 0;       /* remove the extra spacing */
+    border-radius: 8px;  /* match container rounding */
     background-color: var(--button-bg);
     color: var(--button-text);
-    padding: 15px 32px;
-    font-size: 16px;
     border: none;
-    border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease, scale 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
-    width: 200px; 
-    text-align: center;
-    z-index: 1;
-
-}
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+  
 
 /* Shadow using pseudo-element */
 .enter-button::before {
@@ -180,16 +177,14 @@ body {
 
 /* Hover effect for the button */
 .enter-button:hover {
+    background-color: transparent;  /* Make the button background transparent */
     color: rgb(220, 220, 220); /* Change text color on hover */
-    scale: 1.04;
+    transform: scale(1.04);
 }
 
 .enter-button:active::before {
-    scale: 0.94;
+    transform: scale(0.94);
 }
-
-
-
   
 .switch {
     font-size: 17px;
@@ -252,7 +247,6 @@ body {
     transition: .4s;
 }
   
-
 .input:checked + .slider:before {
     transform: translateX(66px);
 }
@@ -261,7 +255,33 @@ input:checked + .slider {
     background-color: #183153;
 }
 
+/* Container for the Enter button and the hover GIF */
+.gif-button-container {
+    position: relative;
+    display: inline-block;
+    width: 200px;        /* match the button width */
+    height: 60px;        /* match the button height */
+    border-radius: 8px;  /* same rounding as the button */
+    overflow: hidden;    /* crop GIF to match the rounded corners */
+  }
+  
+
+/* The hover GIF fills the container */
+.hover-gif {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;         /* fill container vertically */
+    object-fit: cover;    /* crop if aspect ratio differs */
+    pointer-events: none;
+    opacity: 0;           /* hidden by default */
+    transition: opacity 0.3s ease;
+  }
+  
 
 
-
-
+/* Reveal the GIF when hovering over the container */
+.gif-button-container:hover .hover-gif {
+    opacity: 1;
+}
