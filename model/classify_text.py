@@ -3,13 +3,13 @@ import json
 import joblib
 import numpy as np
 import tensorflow as tf
-from backend.TextPreprocessingUtils import preprocess_text  # Import text preprocessing function
+from backend.TextPreprocessingUtils import preprocess_text
 
 # Load the trained TF-IDF vectorizer
 vectorizer = joblib.load("tfidf_vectorizer.pkl")
 
 # Load the trained spam detection model
-CNN = tf.keras.models.load_model("spam_detection_model_CNN.keras")
+CNN = tf.keras.models.load_model("model/spam_detection_model_CNN.keras")
 
 def classify_text(text):
 
@@ -33,9 +33,9 @@ def classify_text(text):
 
 if __name__ == "__main__":
     try:
-        # Read input JSON from Flask subprocess
+
         input_json = sys.argv[1]  # Flask sends input as a JSON string
-        input_data = json.loads(input_json)  # Convert to Python dict
+        input_data = json.loads(input_json)
 
         # Extract raw text input
         input_text = input_data.get("text", "")
@@ -44,9 +44,9 @@ if __name__ == "__main__":
         result = classify_text(input_text)
 
         # Output result as JSON
-        print(json.dumps(result))  # Send output back to Flask
+        print(json.dumps(result))
 
     except json.JSONDecodeError:
-        print(json.dumps({"error": "Invalid JSON input"}))  # Handle incorrect JSON
+        print(json.dumps({"error": "Invalid JSON input"}))
     except Exception as e:
         print(json.dumps({"error": str(e)}))  # Handle unexpected errors
