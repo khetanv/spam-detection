@@ -6,7 +6,7 @@ import json
 
 #Assuming embedded values are passed using json
 def classify_text(data_path):
-    CNN = tf.keras.models.load_model("spam_detection_model_CNN.keras")
+    CNN = tf.keras.models.load_model("model/spam_detection_model_CNN.keras")
     probability_model = tf.keras.Sequential([       #Convert model output (logits) to probabilities
         CNN,
         tf.keras.layers.Softmax()
@@ -18,7 +18,7 @@ def classify_text(data_path):
     return np.argmax(predictions)
 
 if __name__ == "__main__":
-    input = sys.argv[2]
+    input = sys.argv[1]
     print(input, file=sys.stderr)
     predicted_class = classify_text(input)
 
