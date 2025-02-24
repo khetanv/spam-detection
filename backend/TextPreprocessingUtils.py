@@ -55,12 +55,11 @@ def vectorize_text_data(data_csv_path):
 
     df_embed = pd.DataFrame.sparse.from_spmatrix(csr_embed)     # Create dataframe from sparse matrix
     df_embed.columns = tfidf_vectorizer.get_feature_names_out()
-    df_embed.insert(0, 'spam_label', spam_labels)
 
     print("Splitting data into training and testing sets...")
-    train, test = train_test_split(
-        df_embed, test_size=0.2, random_state=42
+    xtrain, xtest, ytrain, ytest = train_test_split(
+        df_embed, spam_labels, test_size=0.2, random_state=42
     )
 
     print("TF-IDF vectorization completed, and data saved successfully!")
-    return train, test
+    return xtrain, xtest, ytrain, ytest

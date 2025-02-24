@@ -22,7 +22,3 @@ def preprocess_and_vectorize(text):
         "feature_names": vectorizer.get_feature_names_out(),
         "tfidf_matrix": vectorized_data.toarray(),
     }
-
-
-
-
