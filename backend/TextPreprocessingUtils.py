@@ -1,5 +1,6 @@
 import string
 import nltk
+import joblib
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -48,6 +49,9 @@ def vectorize_text_data(data_csv_path):
     print("Vectorizing text data with TF-IDF...")
     tfidf_vectorizer = TfidfVectorizer(max_features=10000, min_df=5, max_df=0.7)
     csr_embed = tfidf_vectorizer.fit_transform(df['processed_message'])     # The vectorizer saves to a csr martix (sparse)
+
+    joblib.dump(tfidf_vectorizer, "tfidf_vectorizer.pkl")
+    print("TF-IDF Vectorizer saved as 'tfidf_vectorizer.pkl'.")
 
     df_embed = pd.DataFrame.sparse.from_spmatrix(csr_embed)     # Create dataframe from sparse matrix
     df_embed.columns = tfidf_vectorizer.get_feature_names_out()
