@@ -5,14 +5,14 @@ import sklearn
 from nltk import word_tokenize, WordNetLemmatizer
 from nltk.corpus import stopwords
 from sklearn.feature_extraction.text import TfidfVectorizer
-import TextPreprocessingUtils
+from TextPreprocessingUtils import preprocess_text
 
 # Download necessary resources for nltk preprocessing
 nltk.download('punkt')
 nltk.download('punkt_tab')
 nltk.download('stopwords')
 
-vectorizer = joblib.load("../model/tfidf_vectorizer.pkl")
+vectorizer = joblib.load("processing/tfidf_vectorizer.pkl")
 
 
 def preprocess_and_vectorize(text):

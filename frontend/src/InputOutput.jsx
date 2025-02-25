@@ -67,7 +67,7 @@ function InputOutput() {
 
             <div className="output-container">
                 <h2>
-                    The probability this is spam is {output || "N/A"}%
+                    This message is {output || "N/A"}%
                 </h2>
             </div>
         </div>

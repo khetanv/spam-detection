@@ -4,7 +4,7 @@ import subprocess
 import json
 import os
 import joblib
-import Preprocessing
+from Preprocessing import preprocess_and_vectorize
 import tensorflow as tf
 
 app = Flask(__name__)
@@ -22,9 +22,8 @@ def classify_text():
     CNN = tf.keras.models.load_model("processing/spam_detection_model_CNN.keras")
     svd = joblib.load('processing/svd.pkl')
 
-    processed_text = preprocess_text(input_text)
+    embedded_text = preprocess_and_vectorize(input_text)
 
-    embedded_text = vectorizer.transform([processed_text]).toarray()  # Shape: (1, vocab_size)
     reduced_text = svd.transform(embedded_text)
     # embedded_text = np.array(embedded_text).reshape(1, -1)
 
@@ -35,7 +34,10 @@ def classify_text():
         return jsonify({"error": "No input provided"}), 400
 
     try:
-        return jsonify(predicted_class)
+        if (predicted_class == 1):
+            return jsonify("Spam!")
+        else:
+            return jsonify("Ham!")
 
     except json.JSONDecodeError:
         return jsonify({"error": "JSON decode error in classify_text.py output"}), 500
