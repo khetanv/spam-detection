@@ -3,6 +3,9 @@ from flask_cors import CORS
 import subprocess
 import json
 import os
+import joblib
+from backend.Preprocessing import preprocess_text
+import tensorflow as tf
 
 app = Flask(__name__)
 CORS(app)
@@ -11,6 +14,22 @@ CORS(app)
 def classify_text():
     """Predicts whether the input text is spam or not."""
     input_text = request.args.get('input', '')
+
+    # Load the trained TF-IDF vectorizer
+    vectorizer = joblib.load("model/tfidf_vectorizer.pkl")
+
+    # Load the trained spam detection model
+    CNN = tf.keras.models.load_model("model/spam_detection_model_CNN.keras")
+    svd = joblib.load('model/svd.pkl')
+
+    processed_text = preprocess_text(input_text)
+
+    embedded_text = vectorizer.transform([processed_text]).toarray()  # Shape: (1, vocab_size)
+    reduced_text = svd.transform(embedded_text)
+    # embedded_text = np.array(embedded_text).reshape(1, -1)
+
+    prediction = CNN.predict(reduced_text, verbose=0)
+    predicted_class = (prediction[0][0] > 0.5).astype(int)
 
     if not input_text:
         return jsonify({"error": "No input provided"}), 400
