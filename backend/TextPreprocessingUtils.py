@@ -47,7 +47,7 @@ def vectorize_text_data(data_csv_path):
 
     # Initialize the TF-IDF Vectorizer
     print("Vectorizing text data with TF-IDF...")
-    tfidf_vectorizer = TfidfVectorizer(max_features=10000, min_df=5, max_df=0.7)
+    tfidf_vectorizer = TfidfVectorizer(max_features=100, min_df=5, max_df=0.7)
     csr_embed = tfidf_vectorizer.fit_transform(df['processed_message'])     # The vectorizer saves to a csr martix (sparse)
 
     joblib.dump(tfidf_vectorizer, "../model/tfidf_vectorizer.pkl")
