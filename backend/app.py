@@ -4,23 +4,23 @@ import subprocess
 import json
 import os
 import joblib
-from backend.Preprocessing import preprocess_text
+import Preprocessing
 import tensorflow as tf
 
 app = Flask(__name__)
 CORS(app)
 
-@app.route('/predict', methods=['GET'])
+@app.route('/predict', methods=['POST'])
 def classify_text():
     """Predicts whether the input text is spam or not."""
     input_text = request.args.get('input', '')
 
     # Load the trained TF-IDF vectorizer
-    vectorizer = joblib.load("model/tfidf_vectorizer.pkl")
+    vectorizer = joblib.load("processing/tfidf_vectorizer.pkl")
 
     # Load the trained spam detection model
-    CNN = tf.keras.models.load_model("model/spam_detection_model_CNN.keras")
-    svd = joblib.load('model/svd.pkl')
+    CNN = tf.keras.models.load_model("processing/spam_detection_model_CNN.keras")
+    svd = joblib.load('processing/svd.pkl')
 
     processed_text = preprocess_text(input_text)
 
@@ -35,24 +35,7 @@ def classify_text():
         return jsonify({"error": "No input provided"}), 400
 
     try:
-        # Convert text to JSON format
-        input_data = json.dumps({"text": input_text})
-
-        # Define paths for Python environment and classifier script
-        venv_path = "./model/tf-env/python.exe"
-        helper_file = "./model/classify_text.py"
-
-        # Run classification script using subprocess
-        result = subprocess.run(
-            [venv_path, helper_file, input_data],
-            capture_output=True,
-            text=True
-        )
-
-        # Parse JSON output from classify_text.py
-        predicted_result = json.loads(result.stdout)
-
-        return jsonify(predicted_result)
+        return jsonify(predicted_class)
 
     except json.JSONDecodeError:
         return jsonify({"error": "JSON decode error in classify_text.py output"}), 500

@@ -10,7 +10,7 @@ function InputOutput() {
 
 
      const handleSubmit = async () => {
-        const backendUrl = "https://nice-glacier-4faaaf110eb04d14ac26b47d0a782e61.azurewebsites.net/process"; // Replace with your Flask endpoint
+        const backendUrl = "http://127.0.0.1:5000/predict"; // Replace with your Flask endpoint
 
         try {
             // API call to Flask's /process endpoint

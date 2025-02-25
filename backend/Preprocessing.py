@@ -5,7 +5,7 @@ import sklearn
 from nltk import word_tokenize, WordNetLemmatizer
 from nltk.corpus import stopwords
 from sklearn.feature_extraction.text import TfidfVectorizer
-from backend.TextPreprocessingUtils import preprocess_text
+import TextPreprocessingUtils
 
 # Download necessary resources for nltk preprocessing
 nltk.download('punkt')
