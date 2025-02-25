@@ -1,27 +1,21 @@
 import { useState } from "react";
-
-import Input from './Input.jsx'
+import Input from './Input.jsx';
 
 function InputOutput() {
-    const [activeInput, setActiveInput] = useState("text"); // "text" or "twitter"
+    const [activeInput, setActiveInput] = useState("text");
+    const [userInput, setUserInput] = useState("");
+    const [output, setOutput] = useState("");
 
-    const [userInput, setUserInput] = useState(""); // text input by the user
-    const [output, setOutput] = useState(""); // result from the backend
-
-
-     const handleSubmit = async () => {
-        const backendUrl = "http://127.0.0.1:5000/predict"; // Replace with your Flask endpoint
+    const handleSubmit = async () => {
+        const backendUrl = "http://127.0.0.1:5000/predict";
 
         try {
-            // API call to Flask's /process endpoint
             const response = await fetch(backendUrl, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({
-                    text: userInput, // Send the user input to the backend
-                }),
+                body: JSON.stringify({ text: userInput }),
             });
 
             if (!response.ok) {
@@ -29,19 +23,15 @@ function InputOutput() {
             }
 
             const jsonResponse = await response.json();
-
-            // Assuming the backend sends a probability score (e.g., { probability: "78%" })
-            setOutput(jsonResponse); // Store the result in state
+            setOutput(jsonResponse);
         } catch (error) {
             console.error("Error connecting to backend:", error);
-            setOutput({ error: "Unable to fetch result from the server" });
+            setOutput("Error: Unable to fetch result from the server");
         }
     };
 
-
     return (
-        <div className="input-output"> {/* Add the class here */}
-
+        <div className="input-output">
             <div className="input-container">
                 {activeInput === "text" ? (
                     <Input
@@ -52,13 +42,12 @@ function InputOutput() {
                 ) : (
                     <Input
                         placeholder="Enter Twitter Link to check for spam"
-                         userInput={userInput} // Pass userInput state
-                         setUserInput={setUserInput}
+                        userInput={userInput}
+                        setUserInput={setUserInput}
                     />
                 )}
-                <button className="enter-button" type="submit"  onClick={handleSubmit}>Enter</button>
+                <button className="enter-button" type="submit" onClick={handleSubmit}>Enter</button>
             </div>
-
 
             <div className="switch-buttons">
                 <button className="text" onClick={() => setActiveInput("text")}>Text</button>
@@ -67,11 +56,11 @@ function InputOutput() {
 
             <div className="output-container">
                 <h2>
-                    This message is {output || "N/A"}
+                    {output === 1 ? "This message is Spam!" : output === 0 ? "This message is Not Spam" : "Waiting for input..."}
                 </h2>
             </div>
         </div>
-    )
+    );
 }
 
 export default InputOutput;
