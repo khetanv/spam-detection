@@ -1,28 +1,41 @@
 import { useState } from "react";
-import axios from 'axios';
 
 import Input from './Input.jsx'
-import Delete from './delete.jsx'
 
 function InputOutput() {
     const [activeInput, setActiveInput] = useState("text"); // "text" or "twitter"
-    const [inputValue, setInputValue] = useState(""); // Store input value
 
-    // Handle submit
-    const handleSubmit = async (event) => {
-        event.preventDefault(); // Prevent default form submission behavior
+    const [userInput, setUserInput] = useState(""); // text input by the user
+    const [output, setOutput] = useState(""); // result from the backend
 
-        // Send data to Flask using axios (or fetch)
+
+     const handleSubmit = async () => {
+        const backendUrl = "https://nice-glacier-4faaaf110eb04d14ac26b47d0a782e61.azurewebsites.net/process"; // Replace with your Flask endpoint
+
         try {
-            const response = await axios.post('/submit', { inputValue });
-            console.log('Response:', response.data); // Handle the response
-        } catch (error) {
-            console.error('Error sending data:', error);
-        }
-    };
+            // API call to Flask's /process endpoint
+            const response = await fetch(backendUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    text: userInput, // Send the user input to the backend
+                }),
+            });
 
-    const handleDelete = () => {
-        setInputValue(""); // Clear input when delete is pressed
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const jsonResponse = await response.json();
+
+            // Assuming the backend sends a probability score (e.g., { probability: "78%" })
+            setOutput(jsonResponse); // Store the result in state
+        } catch (error) {
+            console.error("Error connecting to backend:", error);
+            setOutput({ error: "Unable to fetch result from the server" });
+        }
     };
 
 
@@ -33,21 +46,19 @@ function InputOutput() {
                 {activeInput === "text" ? (
                     <Input
                         placeholder="Type here to check for spam"
-                        value = {inputValue}
-                        onChange={(e) => setInputValue(e.target.value)} // Update input value
+                        userInput={userInput}
+                        setUserInput={setUserInput}
                     />
                 ) : (
                     <Input
                         placeholder="Enter Twitter Link to check for spam"
-                        value={inputValue}
-                        onChange={(e) => setInputValue(e.target.value)} // Update input value
+                         userInput={userInput} // Pass userInput state
+                         setUserInput={setUserInput}
                     />
                 )}
-                <button className="enter-button" type="submit" onClick={handleSubmit}>Enter</button>
+                <button className="enter-button" type="submit"  onClick={handleSubmit}>Enter</button>
             </div>
 
-            
-            <Delete onDelete={handleDelete} />
 
             <div className="switch-buttons">
                 <button className="text" onClick={() => setActiveInput("text")}>Text</button>
@@ -55,10 +66,12 @@ function InputOutput() {
             </div>
 
             <div className="output-container">
-                <h2>The probability this is spam is 78%</h2>
+                <h2>
+                    The probability this is spam is {output || "N/A"}%
+                </h2>
             </div>
         </div>
     )
-  }
-  
+}
+
 export default InputOutput;

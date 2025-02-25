@@ -68,6 +68,31 @@ npm run dev
 
 The frontend application should now be running at http://localhost:3000.
 
+# Model Setup
+Prerequisites:
+Install Python and pip on your machine (any python version 3 will work, we use 3.12.8)
+
+Check your python version:
+-> python
+
+Create a virtual environment to hold dependencies (recommended to prevent version conflicts but 
+if you would like to install dependencies locally follow the install steps in a terminal of your choice):
+-> python -m venv tf-env   ("tf-env" is the name of the environment, can be changed if you like)
+
+Activate the virtual environment:
+-> tf-env/Scripts/activate
+(You should now see the name of you environment next to the command line)
+
+Install dependencies:
+-> pip install tensorflow
+-> pip install pandas
+-> pip install nltk
+(add more as we use them)
+
+Finally, run the model code from the virtual environment. 
+NOTE: If you would like to run the code in VSCode, you must select the virtual environment as the interpreter.
+To do this, press CRTL + SHIFT + P and search for "Python: Select Interpreter". Choose the correct environment and 
+run your code!
 
 # Dataset Documentation
 We sourced our training data from the paper "Seven Months with the Devils: A Long-Term Study of Content Polluters on Twitter" 
