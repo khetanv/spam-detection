@@ -5,6 +5,12 @@ from Preprocessing import preprocess_and_vectorize
 import tensorflow as tf
 import os
 
+# Load the trained spam detection model
+CNN = tf.keras.models.load_model("processing/spam_detection_model_CNN.keras")
+
+# Load the fitted SVD
+svd = joblib.load('processing/svd.pkl')
+
 app = Flask(__name__)
 CORS(app)
 
@@ -16,10 +22,6 @@ def classify_text():
         return jsonify({"error": "No input provided"}), 400
 
     input_text = data['text']
-
-    vectorizer = joblib.load("processing/tfidf_vectorizer.pkl")
-    CNN = tf.keras.models.load_model("processing/spam_detection_model_CNN.keras")
-    svd = joblib.load('processing/svd.pkl')
 
     embedded_text = preprocess_and_vectorize(input_text)
     reduced_text = svd.transform(embedded_text)
