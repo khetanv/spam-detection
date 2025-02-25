@@ -3,10 +3,11 @@ import json
 import joblib
 import numpy as np
 import tensorflow as tf
+from sklearn.decomposition import TruncatedSVD
 from backend.TextPreprocessingUtils import preprocess_text
 
 # Load the trained TF-IDF vectorizer
-vectorizer = joblib.load("tfidf_vectorizer.pkl")
+vectorizer = joblib.load("model/tfidf_vectorizer.pkl")
 
 # Load the trained spam detection model
 CNN = tf.keras.models.load_model("model/spam_detection_model_CNN.keras")
@@ -16,6 +17,8 @@ def classify_text(text):
     processed_text = preprocess_text(text)
 
     embedded_text = vectorizer.transform([processed_text]).toarray()  # Shape: (1, vocab_size)
+    svd = TruncatedSVD(n_components=1000)
+    reduced_text = svd.fit_transform(embedded_text)
 
     embedded_text = np.array(embedded_text).reshape(1, -1)
 

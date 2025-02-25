@@ -3,15 +3,13 @@ import subprocess
 import json
 import os
 
-venv_path = os.path.abspath(os.path.join(os.getcwd(), 'model/tf-env/Scripts/python.exe'))
+venv_path = os.path.abspath(os.path.join(os.getcwd(), 'tf-env/Scripts/python.exe'))
 file_path = os.path.abspath(os.path.join(os.getcwd(), 'model/classify_text.py'))
-input_path = os.path.abspath(os.path.join(os.getcwd(), 'model/input.pkl'))
-xtrain, xtest, ytrain, ytest = vectorize_text_data('model/data/raw_data.csv')
-input = xtest.iloc[2]
+input = {
+    'text': 'tHIS guy is walking crazy! 😊😎 https://someguy.com'
+}
 
-input.to_pickle(input_path)
-
-result = subprocess.run([venv_path, file_path, input_path],
+result = subprocess.run([venv_path, file_path, json.dumps(input)],
                         capture_output=True,
                         text=True)
 
