@@ -6,14 +6,14 @@ import tensorflow as tf
 from sklearn.decomposition import TruncatedSVD
 from backend.TextPreprocessingUtils import preprocess_text
 
-# Load the trained TF-IDF vectorizer
-vectorizer = joblib.load("model/tfidf_vectorizer.pkl")
-
-# Load the trained spam detection model
-CNN = tf.keras.models.load_model("model/spam_detection_model_CNN.keras")
-svd = joblib.load('model/svd.pkl')
-
 def classify_text(text):
+
+    # Load the trained TF-IDF vectorizer
+    vectorizer = joblib.load("model/tfidf_vectorizer.pkl")
+
+    # Load the trained spam detection model
+    CNN = tf.keras.models.load_model("model/spam_detection_model_CNN.keras")
+    svd = joblib.load('model/svd.pkl')
 
     processed_text = preprocess_text(text)
 
@@ -21,19 +21,9 @@ def classify_text(text):
     reduced_text = svd.transform(embedded_text)
     # embedded_text = np.array(embedded_text).reshape(1, -1)
 
-    probability_model = tf.keras.Sequential([ #Convert model output (logits) to probabilities
-        CNN,
-        tf.keras.layers.Softmax()
-    ])
+    predictions = CNN.predict(reduced_text, verbose=0)
 
-    predictions = probability_model.predict(reduced_text)
-    print("Model predicted Succesfully!")
-    print(predictions)
-
-    # Extract spam probability (assuming binary classification: [ham, spam])
-    # spam_probability = round(predictions[0][0] * 100, 2)  # Convert to percentage
-
-    return 1
+    return (predictions[0][0] > 0.5).astype(int)
 
 if __name__ == "__main__":
     try:
@@ -45,7 +35,11 @@ if __name__ == "__main__":
         input_text = input_data.get("text", "")
 
         # Classify the text
-        result = classify_text(input_text)
+        predicted_class = classify_text(input_text)
+
+        result = {
+
+        }
 
         # Output result as JSON
         print(json.dumps(result))
