@@ -3,12 +3,9 @@
 function Error() {
 
     return (
-      <div className="animate-display">
+      <div className="error-box">
         {/* Large rotating dark oval */}
-        <div className="oval dark-oval"></div>
-  
-        {/* Large rotating light oval */}
-        <div className="oval light-oval"></div>
+        <h1>ERROR</h1>
       </div>
   
     )
