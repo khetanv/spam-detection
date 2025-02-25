@@ -12,7 +12,6 @@ CORS(app)
 
 @app.route('/predict', methods=['POST'])
 def classify_text():
-    """Predicts whether the input text is spam or not."""
     input_text = request.args.get('input', '')
 
     # Load the trained TF-IDF vectorizer
@@ -35,9 +34,9 @@ def classify_text():
 
     try:
         if (predicted_class == 1):
-            return jsonify("Spam!")
+            return jsonify({"Content-Type": "Spam!"})
         else:
-            return jsonify("Ham!")
+            return jsonify({"Content-Type": "Ham!"})
 
     except json.JSONDecodeError:
         return jsonify({"error": "JSON decode error in classify_text.py output"}), 500
