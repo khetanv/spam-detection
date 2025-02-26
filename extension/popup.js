@@ -1,39 +1,44 @@
-document.getElementById("checkButton").addEventListener("click", async function () {
-    let inputText = document.getElementById("inputText").value;
-    let resultElement = document.getElementById("result");
+document.addEventListener("DOMContentLoaded", function () {
+    chrome.storage.local.get(["spamText", "spamResult"], function (data) {
+        if (data.spamText && data.spamResult) {
+            document.getElementById("inputText").value = data.spamText;
+            document.getElementById("result").textContent = data.spamResult;
+            document.getElementById("result").style.color = data.spamResult.includes("spam") ? "red" : "green";
 
-    if (!inputText) {
-        resultElement.textContent = "Please enter text or a URL.";
-        resultElement.style.color = "black";
-        return;
-    }
+            chrome.storage.local.remove(["spamText", "spamResult"]);
+        }
+    });
 
-    try {
-        let response = await fetch("https://nice-glacier-4faaaf110eb04d14ac26b47d0a782e61.azurewebsites.net/check", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text: inputText })
-        });
+    document.getElementById("checkButton").addEventListener("click", async function () {
+        let inputText = document.getElementById("inputText").value.trim();
+        let resultElement = document.getElementById("result");
 
-        let data = await response.json();
+        if (!inputText) {
+            resultElement.textContent = "Please enter text.";
+            resultElement.style.color = "black";
+            return;
+        }
 
-        if (data.spamProbability !== undefined) {
-            let probability = data.spamProbability; // Use the integer value directly
+        try {
+            let response = await fetch("http://127.0.0.1:5000/predict", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text: inputText })
+            });
 
-            if (probability > 50) {
-                resultElement.textContent = `We are ${probability}% sure that this is spam.`;
-                resultElement.style.color = "red";
-            } else {
-                resultElement.textContent = `We are ${probability}% sure that this is NOT spam.`;
-                resultElement.style.color = "green";
-            }
-        } else {
-            resultElement.textContent = "Error: Unexpected response from server.";
+            if (!response.ok) throw new Error(`Server returned ${response.status}`);
+
+            let data = await response.json();
+            let message = typeof data === "number"
+                ? (data === 1 ? "We think this is spam." : "We think this is real.")
+                : (data.spamProbability > 50 ? "We think this is spam." : "We think this is real.");
+
+            resultElement.textContent = message;
+            resultElement.style.color = message.includes("spam") ? "red" : "green";
+        } catch (error) {
+            console.error("Error checking spam:", error);
+            resultElement.textContent = "Error checking spam. Please try again.";
             resultElement.style.color = "black";
         }
-    } catch (error) {
-        console.error("Error checking spam:", error);
-        resultElement.textContent = "Error checking spam. Please try again.";
-        resultElement.style.color = "black";
-    }
+    });
 });
