@@ -33,7 +33,8 @@ body {
     color: var(--text-color);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     transition: background-color 0.3s, color 0.3s ease;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 /* Container for logo and title */
@@ -74,6 +75,7 @@ body {
 
 /* Input box container */
 .input-container {
+    margin-top: -19px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -81,13 +83,14 @@ body {
 
 
 .switch-buttons {
+    /*justify-content: flex-start; /* Override centering and align buttons to the left */
+    align-items: right;
     display: flex;
     flex-direction: row;  /* Stack buttons vertically */
-    position: absolute;
-    top: 265px;
-    left: 160px;
+    position: relative;
+    top: -30px;
+    left: -170px;
     gap: 10px;  /* Space between buttons */
-    justify-content: flex-start; /* Override centering and align buttons to the left */
 }
 
 .switch-buttons button {
@@ -123,18 +126,13 @@ body {
 
 
 
-
-
-
-
 /* Code for Delete Button */
 .delete-button {
-    top: 470px;
-    left: 600px;
-    position: absolute;
+    top: -60px;
+    left: 220px;
+    position: relative;
     padding: 0.5em;
     border: none;
-    /*background: fill;*/
     background: none;
     cursor: pointer;
     transition: transform 0.2s ease;
@@ -229,7 +227,7 @@ body {
 /* Glow and Blur Effects */
 .enter-button::before {
     content: "";
-    position: absolute;
+    position: relative;
     inset: -3px; /* Slightly larger glow area */
     background: var(--button-bg); /* Light overlay */
     border-radius: 12px;
@@ -254,7 +252,7 @@ body {
   
 .switch {
     font-size: 17px;
-    position: fixed;
+    position: absolute;
     top: 40px;
     right: 40px;
     z-index: 1;
