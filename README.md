@@ -10,7 +10,7 @@ Team Members:
 - Vansh Khetan (product owner)
 - Harry Fitzpatrick (Backend Team lead)
 - Arnav Sanghi (Frontend Team Lead)
-- Joe Reidy (NLP team - Joint lead)
+- Joseph Reidy (NLP team - Joint lead)
 - Lukas Anderson (NLP team - Joint lead)
 
 # Manual Setup Guide 
