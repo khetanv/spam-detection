@@ -33,7 +33,8 @@ body {
     color: var(--text-color);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     transition: background-color 0.3s, color 0.3s ease;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 /* Container for logo and title */
@@ -74,6 +75,7 @@ body {
 
 /* Input box container */
 .input-container {
+    margin-top: -19px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -81,13 +83,14 @@ body {
 
 
 .switch-buttons {
+    /*justify-content: flex-start; /* Override centering and align buttons to the left */
+    align-items: right;
     display: flex;
     flex-direction: row;  /* Stack buttons vertically */
-    position: absolute;
-    top: 265px;
-    left: 300px;
+    position: relative;
+    top: -30px;
+    left: -170px;
     gap: 10px;  /* Space between buttons */
-    justify-content: flex-start; /* Override centering and align buttons to the left */
 }
 
 .switch-buttons button {
@@ -123,18 +126,13 @@ body {
 
 
 
-
-
-
-
 /* Code for Delete Button */
 .delete-button {
-    top: 470px;
-    left: 600px;
-    position: absolute;
+    top: -60px;
+    left: 220px;
+    position: relative;
     padding: 0.5em;
     border: none;
-    /*background: fill;*/
     background: none;
     cursor: pointer;
     transition: transform 0.2s ease;
@@ -208,20 +206,6 @@ body {
 /* Enter button with Glassmorphism Effect */
 .enter-button {
     position: relative;
-<<<<<<< HEAD
-    z-index: 1;
-    width: 100%; 
-    height: 100%;
-    margin-top: 0;       /* remove the extra spacing */
-    border-radius: 8px;  /* match container rounding */
-    background-color: var(--button-bg);
-    color: var(--button-text);
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-  }
-  
-=======
     margin-top: 20px; /* Spacing below input box */
     background: var(--button-bg); /* Transparent frosted glass effect */
     backdrop-filter: blur(10px); /* Blur effect for glass look */
@@ -238,12 +222,11 @@ body {
     z-index: 1;
     /*box-shadow: 0 4px 10px var(--button-shadow); /* Soft glow effect */
 }
->>>>>>> dd60e2991464b72f12c916c47c73ac59f00a33a0
 
 /* Glow and Blur Effects */
 .enter-button::before {
     content: "";
-    position: absolute;
+    position: relative;
     inset: -3px; /* Slightly larger glow area */
     background: var(--button-bg); /* Light overlay */
     border-radius: 12px;
@@ -252,15 +235,6 @@ body {
 
 /* Hover effect */
 .enter-button:hover {
-<<<<<<< HEAD
-    background-color: transparent;  /* Make the button background transparent */
-    color: rgb(220, 220, 220); /* Change text color on hover */
-    transform: scale(1.04);
-}
-
-.enter-button:active::before {
-    transform: scale(0.94);
-=======
     background: var(--button-b); /* Slightly lighter */
     /*box-shadow: 0 6px 15px var(--button-shadow); /* Stronger glow */
     transform: scale(1.05); /* Slight pop */
@@ -270,12 +244,11 @@ body {
 /* Active effect */
 .enter-button:active {
     transform: scale(0.98);
->>>>>>> dd60e2991464b72f12c916c47c73ac59f00a33a0
 }
   
 .switch {
     font-size: 17px;
-    position: fixed;
+    position: absolute;
     top: 40px;
     right: 40px;
     z-index: 1;
@@ -405,11 +378,6 @@ body {
 
   
 
-<<<<<<< HEAD
-/* Reveal the GIF when hovering over the container */
-.gif-button-container:hover .hover-gif {
-    opacity: 1;
-=======
 
   /* BACKGROUND OVALS */
 
@@ -457,5 +425,4 @@ body {
   100% {
       transform: rotate(360deg);
   }
->>>>>>> dd60e2991464b72f12c916c47c73ac59f00a33a0
 }
