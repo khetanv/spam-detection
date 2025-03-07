@@ -1,30 +1,42 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from backend.Preprocessing import preprocess_and_vectorize  # Import the function here
+import joblib
+from Preprocessing import preprocess_and_vectorize
+import tensorflow as tf
+import os
+
+# Load the trained spam detection model
+CNN = tf.keras.models.load_model("processing/spam_detection_model_CNN.keras")
+
+# Load the fitted SVD
+svd = joblib.load('processing/svd.pkl')
 
 app = Flask(__name__)
 CORS(app)
 
-
-@app.route('/process', methods=['POST'])
-def process_data():
+@app.route('/predict', methods=['POST'])
+def classify_text():
     data = request.get_json()
-    if not data or not "text" in data:
-        return jsonify({"error": "No text provided"}), 400
+    
+    if not data or 'text' not in data:
+        return jsonify({"error": "No input provided"}), 400
 
-    try:
-        result = preprocess_and_vectorize(data['text'])
-        return jsonify(result)
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+    input_text = data['text']
 
+    embedded_text = preprocess_and_vectorize(input_text)
+    reduced_text = svd.transform(embedded_text)
 
-#for testing purposes
+    prediction = CNN.predict(reduced_text, verbose=0)
+    predicted_class = int(prediction[0][0] > 0.5)
+
+    return jsonify(predicted_class)
+
 @app.route('/')
 def home():
     return "Hello, World!"
 
-
 if __name__ == '__main__':
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
+
 
