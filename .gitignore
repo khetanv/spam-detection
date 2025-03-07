@@ -25,4 +25,5 @@ dist-ssr
 
 # Model dependencies and data
 sklearn-env/
+tf-env/
 model/data/
