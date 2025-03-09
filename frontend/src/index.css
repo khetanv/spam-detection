@@ -11,6 +11,8 @@
     --input-text: rgb(220, 220, 220); /* Dark input text */
     --input-border: linear-gradient(to top, #37ecba 0%, #72afd3 100%); /* Light input border */
     --button-shadow: #72afd3;
+    --button-switch: rgb(34, 34, 51);
+    --text-switch: #ffffff;
 }
 /* Dark Mode Variables */
 .dark-mode {
@@ -25,6 +27,8 @@
     --input-text: rgb(220, 220, 220); /* Light gray input text */
     --input-border: linear-gradient(-45deg, #9b59b6, #3498db); /* Darker input border */
     --button-shadow:  #3498db; /* Purple-blue shadow */
+    --button-switch: #dcdcd1;
+    --text-switch: #432152;
 }
 
 /* Example usage in the body */
@@ -113,12 +117,14 @@ body {
 }
 
 .pressed {
-  background-color: #0f2340 !important; /* Change color to indicate it's pressed */
+  background-color: var(--button-switch) !important; /* Change color to indicate it's pressed */
+  color: var(--text-switch) !important;
+
 }
 
 
 
-.text:active{
+/* .text:active{
     background-color: #183153;
     
 }
@@ -126,7 +132,7 @@ body {
 .twitter:active{
     background-color: #183153;
     
-}
+} */
 
 
 
