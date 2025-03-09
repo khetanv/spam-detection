@@ -112,6 +112,10 @@ body {
     transform: translateY(-5px); /* Moves button 10px up */
 }
 
+.pressed {
+  background-color: #0f2340 !important; /* Change color to indicate it's pressed */
+}
+
 
 
 .text:active{

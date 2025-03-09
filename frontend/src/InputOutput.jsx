@@ -32,8 +32,12 @@ function InputOutput() {
             <div className="input-container">
                 
                 <div className="switch-buttons">
-                    <button className="text" onClick={() => setActiveInput("text")}>Text</button>
-                    <button className="twitter" onClick={() => setActiveInput("twitter")}>Twitter</button>
+                    <button className={`text ${activeInput === "text" ? "pressed" : ""}`}  
+                        onClick={() => setActiveInput("text")}>Text
+                    </button>
+                    <button className={`twitter ${activeInput === "twitter" ? "pressed" : ""}`} 
+                        onClick={() => setActiveInput("twitter")}>Twitter
+                    </button>
                 </div>
 
                 {activeInput === "text" ? (
