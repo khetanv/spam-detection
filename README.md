@@ -17,7 +17,7 @@ Team Members:
 # Backend Setup
 
 Ensure Prerequisites:
-Install Python 3.8+ and pip on your system.
+Install Python(version 3.9, 3.10, or 3.11) and pip on your system.
 Install Flask and necessary dependencies.
 
 Check if Python and pip are installed:
