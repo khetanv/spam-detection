@@ -85,7 +85,7 @@ body {
     flex-direction: row;  /* Stack buttons vertically */
     position: absolute;
     top: 265px;
-    left: 160px;
+    left: 300px;
     gap: 10px;  /* Space between buttons */
     justify-content: flex-start; /* Override centering and align buttons to the left */
 }

@@ -46,7 +46,7 @@ function InputOutput() {
                         setUserInput={setUserInput}
                     />
                 )}
-                <button className="enter-button" type="submit" onClick={handleSubmit}>Enter</button>
+                <button className="enter-button" type="submit" onClick={handleSubmit}>Predict</button>
             </div>
 
             <div className="switch-buttons">
@@ -56,7 +56,7 @@ function InputOutput() {
 
             <div className="output-container">
                 <h2>
-                    {output === 1 ? "This message is Spam!" : output === 0 ? "This message is Not Spam" : "Waiting for input..."}
+                    {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
                 </h2>
             </div>
         </div>
