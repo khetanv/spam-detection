@@ -1,5 +1,4 @@
 import { useState } from "react";
-import axios from 'axios';
 
 import Input from './Input.jsx'
 import Delete from './delete.jsx'
@@ -7,19 +6,33 @@ import Delete from './delete.jsx'
 function InputOutput() {
     const [activeInput, setActiveInput] = useState("text"); // "text" or "twitter"
     const [inputValue, setInputValue] = useState(""); // Store input value
+    const [output, setOutput] = useState("");
 
     // Handle submit
-    const handleSubmit = async (event) => {
-        event.preventDefault(); // Prevent default form submission behavior
+    const handleSubmit = async () => {
+        const backendUrl = "http://127.0.0.1:5000/predict";
 
-        // Send data to Flask using axios (or fetch)
         try {
-            const response = await axios.post('/submit', { inputValue });
-            console.log('Response:', response.data); // Handle the response
+            const response = await fetch(backendUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ text: inputValue }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const jsonResponse = await response.json();
+            setOutput(jsonResponse);
         } catch (error) {
-            console.error('Error sending data:', error);
+            console.error("Error connecting to backend:", error);
+            setOutput("Error: Unable to fetch result from the server");
         }
     };
+
 
     const handleDelete = () => {
         setInputValue(""); // Clear input when delete is pressed
@@ -56,7 +69,7 @@ function InputOutput() {
 
                 <Delete onDelete={handleDelete} />
 
-                <button className="enter-button" type="submit" onClick={handleSubmit}>Enter</button>
+                <button className="enter-button" type="submit" onClick={handleSubmit}>Predict</button>
 
             </div>
 
@@ -69,10 +82,12 @@ function InputOutput() {
             </div> */}
 
             <div className="output-container">
-                <h2>The probability this is spam is 78%</h2>
+                <h2>
+                    {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
+                </h2>
             </div>
         </div>
-    )
+    );
   }
   
 export default InputOutput;
