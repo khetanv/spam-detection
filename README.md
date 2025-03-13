@@ -16,57 +16,55 @@ Team Members:
 # Manual Setup Guide 
 # Backend Setup
 
-Ensure Prerequisites:
-Install Python(version 3.9, 3.10, or 3.11) and pip on your system.
-Install Flask and necessary dependencies.
+Prerequisites
+    Python 3.9, 3.10, or 3.11
+    Flask and other dependencies (specified in requirements.txt)
 
-Check if Python and pip are installed:
-python --version
-pip --version
+Check Python & pip
+    python --version
+    pip --version
 
-Navigate to Backend Directory:
+Navigate to the backend Directory
+    cd backend
 
-cd backend
+Create & Activate a Virtual Environment (recommended)
+    python -m venv venv
+    # macOS/Linux
+    source venv/bin/activate
+    # Windows
+    venv\Scripts\activate
 
-Create a Virtual Environment (Recommended):
+Install Dependencies
+    pip install -r requirements.txt
 
-python -m venv venv
-source venv/bin/activate   # On Windows, use: venv\Scripts\activate
+Run the Backend Server
+    python app.py
 
-Install Dependencies:
+The server should be running at http://localhost:5000.
 
-pip install -r requirements.txt
-
-Run the Backend Server:
-
-python app.py
-
-The backend server should now be running at http://localhost:5000 (or your configured port).
 
 
 # Frontend Setup
-Ensure Prerequisites:
+Prerequisites
+    Node.js (v16+)
+    npm
 
-Install Node.js (version 16+) and npm.
+Check Node & npm
+    node -v
+    npm -v
 
-Check if Node.js and npm are installed:
+Navigate to the frontend Directory
+    cd frontend
 
-node -v
-npm -v
+Install Dependencies
+    npm install
 
-Navigate to Frontend Directory:
+Start the Frontend Development Server
+    npm run dev
 
-cd frontend
+The frontend should be running at http://localhost:3000.
 
-Install Dependencies:
 
-npm install
-
-Start the Frontend Development Server:
-
-npm run dev
-
-The frontend application should now be running at http://localhost:3000.
 
 # Model Setup
 Prerequisites:
