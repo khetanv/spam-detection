@@ -16,32 +16,32 @@ Team Members:
 # Manual Setup Guide 
 # Backend Setup
 
-Ensure Prerequisites:
-Install Python(version 3.9, 3.10, or 3.11) and pip on your system.
-Install Flask and necessary dependencies.
+Prerequisites
+    Python 3.9, 3.10, or 3.11
+    Flask and other dependencies (specified in requirements.txt)
 
-Check if Python and pip are installed:
-python --version
-pip --version
+Check Python & pip
+    python --version
+    pip --version
 
-Navigate to Backend Directory:
+Navigate to the backend Directory
+    cd backend
 
-cd backend
+Create & Activate a Virtual Environment (recommended)
+    python -m venv venv
+    # macOS/Linux
+    source venv/bin/activate
+    # Windows
+    venv\Scripts\activate
 
-Create a Virtual Environment (Recommended):
+Install Dependencies
+    pip install -r requirements.txt
 
-python -m venv venv
-source venv/bin/activate   # On Windows, use: venv\Scripts\activate
+Run the Backend Server
+    python app.py
+    
+The server should be running at http://localhost:5000.
 
-Install Dependencies:
-
-pip install -r requirements.txt
-
-Run the Backend Server:
-
-python app.py
-
-The backend server should now be running at http://localhost:5000 (or your configured port).
 
 
 # Frontend Setup
