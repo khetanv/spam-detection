@@ -39,34 +39,32 @@ Install Dependencies
 
 Run the Backend Server
     python app.py
-    
+
 The server should be running at http://localhost:5000.
 
 
 
 # Frontend Setup
-Ensure Prerequisites:
+Prerequisites
+    Node.js (v16+)
+    npm
 
-Install Node.js (version 16+) and npm.
+Check Node & npm
+    node -v
+    npm -v
 
-Check if Node.js and npm are installed:
+Navigate to the frontend Directory
+    cd frontend
 
-node -v
-npm -v
+Install Dependencies
+    npm install
 
-Navigate to Frontend Directory:
+Start the Frontend Development Server
+    npm run dev
 
-cd frontend
+The frontend should be running at http://localhost:3000.
 
-Install Dependencies:
 
-npm install
-
-Start the Frontend Development Server:
-
-npm run dev
-
-The frontend application should now be running at http://localhost:3000.
 
 # Model Setup
 Prerequisites:
