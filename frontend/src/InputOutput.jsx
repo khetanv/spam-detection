@@ -1,12 +1,14 @@
 import { useState } from "react";
+
+import Input from './Input.jsx'
 import Delete from './delete.jsx'
-import Input from './Input.jsx';
 
 function InputOutput() {
-    const [activeInput, setActiveInput] = useState("text");
-    const [userInput, setUserInput] = useState("");
+    const [activeInput, setActiveInput] = useState("text"); // "text" or "twitter"
+    const [inputValue, setInputValue] = useState(""); // Store input value
     const [output, setOutput] = useState("");
 
+    // Handle submit
     const handleSubmit = async () => {
         const backendUrl = "http://127.0.0.1:5000/predict";
 
@@ -16,7 +18,7 @@ function InputOutput() {
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ text: userInput }),
+                body: JSON.stringify({ text: inputValue }),
             });
 
             if (!response.ok) {
@@ -31,29 +33,53 @@ function InputOutput() {
         }
     };
 
+
+    const handleDelete = () => {
+        setInputValue(""); // Clear input when delete is pressed
+    };
+
+
     return (
-        <div className="input-output">
+        <div className="input-output"> {/* Add the class here */}
+
             <div className="input-container">
+                
+                <div className="switch-buttons">
+                    <button className={`text ${activeInput === "text" ? "pressed" : ""}`}  
+                        onClick={() => setActiveInput("text")}>Text
+                    </button>
+                    <button className={`twitter ${activeInput === "twitter" ? "pressed" : ""}`} 
+                        onClick={() => setActiveInput("twitter")}>Twitter
+                    </button>
+                </div>
+
                 {activeInput === "text" ? (
                     <Input
                         placeholder="Type here to check for spam"
-                        userInput={userInput}
-                        setUserInput={setUserInput}
+                        value = {inputValue}
+                        onChange={(e) => setInputValue(e.target.value)} // Update input value
                     />
                 ) : (
                     <Input
                         placeholder="Enter Twitter Link to check for spam"
-                        userInput={userInput}
-                        setUserInput={setUserInput}
+                        value={inputValue}
+                        onChange={(e) => setInputValue(e.target.value)} // Update input value
                     />
                 )}
+
+                <Delete onDelete={handleDelete} />
+
                 <button className="enter-button" type="submit" onClick={handleSubmit}>Predict</button>
+
             </div>
+
+            
+            {/* <Delete onDelete={handleDelete} />
 
             <div className="switch-buttons">
                 <button className="text" onClick={() => setActiveInput("text")}>Text</button>
                 <button className="twitter" onClick={() => setActiveInput("twitter")}>Twitter</button>
-            </div>
+            </div> */}
 
             <div className="output-container">
                 <h2>
@@ -61,7 +87,7 @@ function InputOutput() {
                 </h2>
             </div>
         </div>
-    )
+    );
   }
   
 export default InputOutput;
