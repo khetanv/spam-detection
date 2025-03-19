@@ -257,8 +257,8 @@ body {
 .switch {
     font-size: 17px;
     position: fixed;
-    top: 40px;
-    right: 40px;
+    top: 100px;
+    right: 130px;
     z-index: 1;
     display: inline-block;
     width: 120px;  /* Increased width to accommodate larger icons */
@@ -277,7 +277,7 @@ body {
     top: 14px;  /* Adjusted positioning */
     left: 80px; /* Adjusted positioning */
     z-index: 1;
-    transform: scale(1.6);  /* Size scaling */
+    transform: scale(1);  /* Size scaling */
 }
 
 .moon {
@@ -285,7 +285,7 @@ body {
     top: 14px;  /* Adjusted positioning */
     left: 15px;  /* Adjusted positioning */
     z-index: 1;
-    transform: scale(1.6);  /* Size scaling */
+    transform: scale(1);  /* Size scaling */
 }
 
 .slider {
@@ -295,7 +295,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #73C0FC;
+    background-color: #6ead6d;
     transition: .4s;
     border-radius: 30px;
     width: 100%;  
@@ -357,7 +357,7 @@ body {
   padding-top: 10px;             /* Space between the line and the footer text */
 }
   /* Footer text styling */
-  .footer-text {
+.footer-text {
     font-family: 'Fira Code', Consolas, 'Courier New', monospace;
     font-size: 16px; /* Pick any size you want */
     color: #6ead6d;

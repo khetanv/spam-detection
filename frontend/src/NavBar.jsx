@@ -9,7 +9,6 @@ function NavBar() {
       </div>
 
       <div className="nav-center">
-        {/* Adjust the text/links to your exact needs */}
         <a href="/about">/about</a>
         <a href="/sustainability">/sustainability</a>
         <a href="/faq">/faq</a>
