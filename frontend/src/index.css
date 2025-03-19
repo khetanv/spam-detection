@@ -31,7 +31,8 @@
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+    font-family: 'Fira Code', Consolas, 'Courier New', monospace;
     transition: background-color 0.3s, color 0.3s ease;
     overflow: hidden;
 }
@@ -39,9 +40,11 @@ body {
 /* Container for logo and title */
 .container {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-top: 70px;
+    justify-content: left;
+    align-items: left;
+    padding-top: 20px;
+    padding-bottom: 10px;
+    padding-left: 165px;
     margin-top: -9px;
 }
 
@@ -55,10 +58,11 @@ body {
 /* Title text styling */
 .title-text {
     /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* /font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+    font-family: 'Fira Code', Consolas, 'Courier New', monospace;
     text-align: center;
     margin-top: 20px;
-    font-size: 62px;
+    font-size: 24px;
 }
 
 
@@ -69,7 +73,7 @@ body {
     align-items: flex-start; /* Align input and output at the top */
     justify-content: center; /* Center horizontally */
     gap: 100px; /* Space between input and output */
-    margin-top: 90px;
+    margin-top: 230px;
 }
 
 /* Input box container */
@@ -182,7 +186,8 @@ body {
     background-color: var(--input-bg);
     padding: 10px;
     /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+    font-family: 'Fira Code', Consolas, 'Courier New', monospace;
     font-size: 12px;
     display: flex;
     flex-direction: column; /* Stack input and button vertically */
@@ -198,7 +203,8 @@ body {
     color: var(--text-color);
     padding: 10px;
     /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+    font-family: 'Fira Code', Consolas, 'Courier New', monospace;
     font-size: 16px;
     border: 1px var(--input-border);
     border-radius: 2px;
@@ -208,20 +214,6 @@ body {
 /* Enter button with Glassmorphism Effect */
 .enter-button {
     position: relative;
-<<<<<<< HEAD
-    z-index: 1;
-    width: 100%; 
-    height: 100%;
-    margin-top: 0;       /* remove the extra spacing */
-    border-radius: 8px;  /* match container rounding */
-    background-color: var(--button-bg);
-    color: var(--button-text);
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-  }
-  
-=======
     margin-top: 20px; /* Spacing below input box */
     background: var(--button-bg); /* Transparent frosted glass effect */
     backdrop-filter: blur(10px); /* Blur effect for glass look */
@@ -233,12 +225,11 @@ body {
     border-radius: 12px;
     cursor: pointer;
     transition: all 0.3s ease-in-out;
-    width: 200px; 
+    width: 525px; 
     text-align: center;
     z-index: 1;
     /*box-shadow: 0 4px 10px var(--button-shadow); /* Soft glow effect */
 }
->>>>>>> dd60e2991464b72f12c916c47c73ac59f00a33a0
 
 /* Glow and Blur Effects */
 .enter-button::before {
@@ -252,15 +243,6 @@ body {
 
 /* Hover effect */
 .enter-button:hover {
-<<<<<<< HEAD
-    background-color: transparent;  /* Make the button background transparent */
-    color: rgb(220, 220, 220); /* Change text color on hover */
-    transform: scale(1.04);
-}
-
-.enter-button:active::before {
-    transform: scale(0.94);
-=======
     background: var(--button-b); /* Slightly lighter */
     /*box-shadow: 0 6px 15px var(--button-shadow); /* Stronger glow */
     transform: scale(1.05); /* Slight pop */
@@ -270,7 +252,6 @@ body {
 /* Active effect */
 .enter-button:active {
     transform: scale(0.98);
->>>>>>> dd60e2991464b72f12c916c47c73ac59f00a33a0
 }
   
 .switch {
@@ -369,22 +350,25 @@ body {
 
   /* Footer container styles */
 .footer-container {
-    text-align: center;
-    margin-top: 20px;
+  text-align: right;
+  padding-right: 165px;
+  margin-top: 50px;               /* Adjust spacing as needed */
+  border-top: 1px solid #6ead6d; /* A green line above the footer */
+  padding-top: 10px;             /* Space between the line and the footer text */
 }
-  
   /* Footer text styling */
-.footer-text {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: px;
-    color: var(--text-color);
+  .footer-text {
+    font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+    font-size: 16px; /* Pick any size you want */
+    color: #6ead6d;
     margin-bottom: 10px;
+    font-weight: bold; /* or use a numeric value like 700 */
 }
   
   /* Contact icon container styles */
   .contact-boxes {
     display: flex;
-    justify-content: center; /* Centers the icons horizontally */
+    justify-content: right; /* Centers the icons horizontally */
     gap: 15px; /* Space between icons */
     margin-top: 15px;
   }
@@ -405,11 +389,6 @@ body {
 
   
 
-<<<<<<< HEAD
-/* Reveal the GIF when hovering over the container */
-.gif-button-container:hover .hover-gif {
-    opacity: 1;
-=======
 
   /* BACKGROUND OVALS */
 
@@ -457,5 +436,4 @@ body {
   100% {
       transform: rotate(360deg);
   }
->>>>>>> dd60e2991464b72f12c916c47c73ac59f00a33a0
 }
