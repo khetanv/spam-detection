@@ -5,10 +5,10 @@ function Title() {
 
   return (
       <div className="container">
-          <h1 className="title-text">SPAM DETECTION </h1>
+          <img src={Logo} className="web-logo" alt="Project Logo"/>
+          <h1 className="title-text">Spam-Detection</h1>
       </div>
   )
 }
 
 export default Title;
-
