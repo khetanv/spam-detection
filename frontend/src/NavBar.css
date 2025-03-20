@@ -44,38 +44,6 @@
   border-radius: 30px;      /* Rounded corners */
   background-color: var(--input-bg);
   
-<<<<<<< HEAD
-  /* Left section: site title */
-  .nav-left .site-title {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    font-size: 2.3rem;        /* Bigger font */
-    font-weight: 700;         /* Bold */
-    margin: 0;
-    color: #000000;
-  }
-  
-  /* Center section: links */
-  .nav-center {
-    display: flex;
-    justify-content: flex-end; /* Move the links to the right */
-    gap: 2rem;                 /* Space between links */
-    margin-left: auto;         /* Pushes the links as far right as possible */
-  }
-  
-  /* Link styling */
-  .nav-center a {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    font-size: 1.25rem;   /* Increase as needed (e.g., 1.2rem) */
-    font-weight: 700;  /* Bold */
-    text-decoration: none;
-    color: #000000fa;
-  }
-  
-  .nav-center a:hover {
-    text-decoration: underline;
-  }
-  
-=======
   /* Basic layout */
   display: flex;
   align-items: center;
@@ -88,7 +56,7 @@
   font-size: 2.3rem;        /* Bigger font */
   font-weight: 700;         /* Bold */
   margin: 0;
-  color: #2d824f;
+  color: #000000;
 }
 
 /* Center section: links */
@@ -111,4 +79,3 @@
 .nav-center a:hover {
   text-decoration: underline;
 }
->>>>>>> 20829ba14bff7dce37ac3779740de7131e6edbf0
