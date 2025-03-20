@@ -295,7 +295,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #6ead6d;
+    background-color: #ba82ff;
     transition: .4s;
     border-radius: 30px;
     width: 100%;  
@@ -353,14 +353,14 @@ body {
   text-align: right;
   padding-right: 165px;
   margin-top: 50px;               /* Adjust spacing as needed */
-  border-top: 1px solid #6ead6d; /* A green line above the footer */
+  border-top: 1px solid #000000; /* A green line above the footer */
   padding-top: 10px;             /* Space between the line and the footer text */
 }
   /* Footer text styling */
 .footer-text {
     font-family: 'Fira Code', Consolas, 'Courier New', monospace;
     font-size: 16px; /* Pick any size you want */
-    color: #6ead6d;
+    color: #000000;
     margin-bottom: 10px;
     font-weight: bold; /* or use a numeric value like 700 */
 }

@@ -1,12 +1,12 @@
-import gmail from './assets/icons8-mail-50.png';
-import instagram from './assets/icons8-instagram-50.png';
-import linkedin from './assets/icons8-linkedin-50.png';
+import gmail from './assets/email.png';
+import instagram from './assets/instagram.png';
+import linkedin from './assets/business.png';
 
 function Footer() {
 
   return (
     <div className="footer-container">
-       <p className = "footer-text">Built by Group 11 for Microsoft </p>
+       <p className = "footer-text">© Built by Group 11 for Microsoft </p>
        <div className = "contact-boxes">
         <img 
             src={instagram} 
