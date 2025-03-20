@@ -33,406 +33,407 @@
 
 /* Example usage in the body */
 body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    transition: background-color 0.3s, color 0.3s ease;
-    overflow-y: auto;
-    overflow-x: hidden; 
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+  font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+  transition: background-color 0.3s, color 0.3s ease;
+  overflow: hidden;
 }
 
 /* Container for logo and title */
 .container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-top: 70px;
-    margin-top: -9px;
+  display: flex;
+  justify-content: left;
+  align-items: left;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  padding-left: 165px;
+  margin-top: -9px;
 }
 
 /* Styling for logo image */
 .web-logo {
-    width: 200px;
-    height: auto;
-    border-radius: 10px;
+  width: 200px;
+  height: auto;
+  border-radius: 10px;
 }
 
 /* Title text styling */
 .title-text {
-    /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    text-align: center;
-    margin-top: 20px;
-    font-size: 62px;
+  /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
+  /* /font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+  font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 24px;
 }
 
 
 /* Input and Output layout */
 .input-output {
-    display: flex;
-    flex-direction: row; /* Keep input and output side by side */
-    align-items: flex-start; /* Align input and output at the top */
-    justify-content: center; /* Center horizontally */
-    gap: 100px; /* Space between input and output */
-    margin-top: 90px;
+  display: flex;
+  flex-direction: row; /* Keep input and output side by side */
+  align-items: flex-start; /* Align input and output at the top */
+  justify-content: center; /* Center horizontally */
+  gap: 100px; /* Space between input and output */
+  margin-top: 140px;
 }
 
 /* Input box container */
 .input-container {
-    margin-top: -19px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  margin-top: -19px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 
 .switch-buttons {
-    /*justify-content: flex-start; /* Override centering and align buttons to the left */
-    align-items: right;
-    display: flex;
-    flex-direction: row;  /* Stack buttons vertically */
-    position: relative;
-    top: -30px;
-    left: -170px;
-    gap: 10px;  /* Space between buttons */
+  /*justify-content: flex-start; /* Override centering and align buttons to the left */
+  align-items: right;
+  display: flex;
+  flex-direction: row;  /* Stack buttons vertically */
+  position: relative;
+  top: -30px;
+  left: -170px;
+  gap: 10px;  /* Space between buttons */
 }
 
 .switch-buttons button {
-    background-color: var(--button-bg);
-    color: var(--button-text);
-    border: none;
-    padding: 10px 16px;
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .text:hover {
-    transform: translateY(-5px); /* Moves button 10px up */
+  transform: translateY(-5px); /* Moves button 10px up */
 }
 
 .twitter:hover {
-    transform: translateY(-5px); /* Moves button 10px up */
+  transform: translateY(-5px); /* Moves button 10px up */
 }
 
 .pressed {
-  background-color: var(--button-switch) !important; /* Change color to indicate it's pressed */
-  color: var(--text-switch) !important;
+background-color: var(--button-switch) !important; /* Change color to indicate it's pressed */
+color: var(--text-switch) !important;
 
 }
 
 
 
-/* .text:active{
-    background-color: #183153;
-    
-}
 
-.twitter:active{
-    background-color: #183153;
-    
-} */
+
 
 
 
 /* Code for Delete Button */
 .delete-button {
-    top: -60px;
-    left: 220px;
-    position: relative;
-    padding: 0.5em;
-    border: none;
-    background: none;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-    z-index: 20;
-  }
-  
-  .trash-svg {
-    width: 40px;
-    height: 40px;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-    overflow: visible;
-  }
-  
-  #lid-group {
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  
-  .delete-button:hover #lid-group {
-    transform: rotate(-28deg) translateX(-9px) translateY(2px);
-  }
-  
-  .delete-button:active #lid-group {
-    transform: rotate(-12deg) scale(0.98);
-  }
-  
-  .delete-button:hover .trash-svg {
-    transform: scale(1.08) rotate(3deg);
-  }
-  
-  .delete-button:active .trash-svg {
-    transform: scale(0.96) rotate(-1deg);
-  }
+  top: -60px;
+  left: 220px;
+  position: relative;
+  padding: 0.5em;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  z-index: 99;
+}
+
+.trash-svg {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  overflow: visible;
+}
+
+#lid-group {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.delete-button:hover #lid-group {
+  transform: rotate(-28deg) translateX(-9px) translateY(2px);
+}
+
+.delete-button:active #lid-group {
+  transform: rotate(-12deg) scale(0.98);
+}
+
+.delete-button:hover .trash-svg {
+  transform: scale(1.08) rotate(3deg);
+}
+
+.delete-button:active .trash-svg {
+  transform: scale(0.96) rotate(-1deg);
+}
 
 
 
 
 /* Output container with gradient blur shadow */
 .output-container {
-    width: 500px; /* Fixed width */
-    height: 200px; /* Fixed height */
-    resize: none; /* Prevent resizing */
-    border: 3px solid var(--input-border); /* Make sure border is visible */
-    border-radius: 4px;
-    background-color: var(--input-bg);
-    padding: 10px;
-    /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 12px;
-    display: flex;
-    flex-direction: column; /* Stack input and button vertically */
-    align-items: center; /* Center input and button */
-    justify-content: center;
+  width: 500px; /* Fixed width */
+  height: 200px; /* Fixed height */
+  resize: none; /* Prevent resizing */
+  border: 3px solid var(--input-border); /* Make sure border is visible */
+  border-radius: 14px;
+  background-color: var(--input-bg);
+  padding: 10px;
+  /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
+  /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+  font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column; /* Stack input and button vertically */
+  align-items: center; /* Center input and button */
+  justify-content: center;
 }
 
 /* Spam text box with gradient blur shadow effect */
 .spamText {
-    width: 500px; /* Fixed width */
-    height: 200px; /* Fixed height */
-    resize: none; /* Prevent resizing */
-    color: var(--text-color);
-    padding: 10px;
-    /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 16px;
-    border: 1px var(--input-border);
-    border-radius: 2px;
-    background-color: var(--input-bg);
+  width: 500px; /* Fixed width */
+  height: 200px; /* Fixed height */
+  resize: none; /* Prevent resizing */
+  color: var(--text-color);
+  padding: 10px;
+  /*font-family: Verdana, Geneva, Tahoma, sans-serif;*/
+  /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+  font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+  font-size: 16px;
+  border: 1px var(--input-border);
+  border-radius: 14px;
+  background-color: var(--input-bg);
 }
 
 /* Enter button with Glassmorphism Effect */
 .enter-button {
-    position: relative;
-    margin-top: 20px; /* Spacing below input box */
-    background: var(--button-bg); /* Transparent frosted glass effect */
-    backdrop-filter: blur(10px); /* Blur effect for glass look */
-    -webkit-backdrop-filter: blur(10px); /* Safari support */
-    color: var(--button-text);
-    padding: 15px 32px;
-    font-size: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle white border */
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    width: 200px; 
-    text-align: center;
-    z-index: 1;
-    /*box-shadow: 0 4px 10px var(--button-shadow); /* Soft glow effect */
+  position: relative;
+  margin-top: 5px; /* Spacing below input box */
+  background: var(--button-bg); /* Transparent frosted glass effect */
+  backdrop-filter: blur(10px); /* Blur effect for glass look */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  color: var(--button-text);
+  padding: 15px 32px;
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle white border */
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  width: 450px; 
+  text-align: center;
+  z-index: 1;
+  /*box-shadow: 0 4px 10px var(--button-shadow); /* Soft glow effect */
 }
 
 /* Glow and Blur Effects */
 .enter-button::before {
-    content: "";
-    position: relative;
-    inset: -3px; /* Slightly larger glow area */
-    background: var(--button-bg); /* Light overlay */
-    border-radius: 12px;
-    z-index: -1;
+  content: "";
+  position: absolute;
+  inset: -3px; /* Slightly larger glow area */
+  background: var(--button-bg); /* Light overlay */
+  border-radius: 12px;
+  z-index: -1;
 }
 
 /* Hover effect */
 .enter-button:hover {
-    background: var(--button-b); /* Slightly lighter */
-    /*box-shadow: 0 6px 15px var(--button-shadow); /* Stronger glow */
-    transform: scale(1.05); /* Slight pop */
-    
+  background: var(--button-b); /* Slightly lighter */
+  /*box-shadow: 0 6px 15px var(--button-shadow); /* Stronger glow */
+  transform: scale(1.05); /* Slight pop */
+  
 }
 
 /* Active effect */
 .enter-button:active {
-    transform: scale(0.98);
+  transform: scale(0.98);
 }
-  
+
 .switch {
-    font-size: 17px;
-    position: absolute;
-    top: 40px;
-    right: 40px;
-    z-index: 1;
-    display: inline-block;
-    width: 120px;  /* Increased width to accommodate larger icons */
-    height: 50px;  /* Increased height */
-    border-radius: 30px;
+  font-size: 17px;
+  position: fixed;
+  top: 110px;
+  right: 130px;
+  z-index: 1;
+  display: inline-block;
+  width: 120px;  /* Increased width to accommodate larger icons */
+  height: 50px;  /* Increased height */
+  border-radius: 30px;
 }
 
 .input {
-    opacity: 0;
-    width: 0;
-    height: 0;
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
 .sun {
-    position: absolute;
-    top: 14px;  /* Adjusted positioning */
-    left: 80px; /* Adjusted positioning */
-    z-index: 1;
-    transform: scale(1.6);  /* Size scaling */
+  position: absolute;
+  top: 14px;  /* Adjusted positioning */
+  left: 80px; /* Adjusted positioning */
+  z-index: 1;
+  transform: scale(1);  /* Size scaling */
 }
 
 .moon {
-    position: absolute;
-    top: 14px;  /* Adjusted positioning */
-    left: 15px;  /* Adjusted positioning */
-    z-index: 1;
-    transform: scale(1.6);  /* Size scaling */
+  position: absolute;
+  top: 14px;  /* Adjusted positioning */
+  left: 15px;  /* Adjusted positioning */
+  z-index: 1;
+  transform: scale(1);  /* Size scaling */
 }
 
 .slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #73C0FC;
-    transition: .4s;
-    border-radius: 30px;
-    width: 100%;  
-    height: 100%; 
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #6ead6d;
+  transition: .4s;
+  border-radius: 30px;
+  width: 100%;  
+  height: 100%; 
 }
 
 .slider::before {
-    position: absolute;
-    content: "";
-    height: 40px;
-    width: 40px;
-    border-radius: 24px;
-    left: 5px;
-    bottom: 5px;
-    z-index: 9999;
-    background-color: #ffffff;
-    transition: .4s;
+  position: absolute;
+  content: "";
+  height: 40px;
+  width: 40px;
+  border-radius: 24px;
+  left: 5px;
+  bottom: 5px;
+  z-index: 9999;
+  background-color: #ffffff;
+  transition: .4s;
 }
-  
+
 .input:checked + .slider:before {
-    transform: translateX(66px);
+  transform: translateX(66px);
 }
 
 .input:checked + .slider {
-    background-color: #183153;
+  background-color: #183153;
 }
 
 /* Container for the Enter button and the hover GIF */
 .gif-button-container {
-    position: relative;
-    display: inline-block;
-    width: 200px;        /* match the button width */
-    height: 60px;        /* match the button height */
-    border-radius: 8px;  /* same rounding as the button */
-    overflow: hidden;    /* crop GIF to match the rounded corners */
-  }
-  
+  position: relative;
+  display: inline-block;
+  width: 200px;        /* match the button width */
+  height: 60px;        /* match the button height */
+  border-radius: 8px;  /* same rounding as the button */
+  overflow: hidden;    /* crop GIF to match the rounded corners */
+}
+
 
 /* The hover GIF fills the container */
 .hover-gif {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;         /* fill container vertically */
-    object-fit: cover;    /* crop if aspect ratio differs */
-    pointer-events: none;
-    opacity: 0;           /* hidden by default */
-    transition: opacity 0.3s ease;
-  }
-  
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;         /* fill container vertically */
+  object-fit: cover;    /* crop if aspect ratio differs */
+  pointer-events: none;
+  opacity: 0;           /* hidden by default */
+  transition: opacity 0.3s ease;
+}
 
-  /* Footer container styles */
+
+/* Footer container styles */
 .footer-container {
-    text-align: center;
-    margin-top: 20px;
+text-align: right;
+padding-right: 165px;
+margin-top: 50px;               /* Adjust spacing as needed */
+border-top: 1px solid #6ead6d; /* A green line above the footer */
+padding-top: 10px;             /* Space between the line and the footer text */
 }
-  
-  /* Footer text styling */
+/* Footer text styling */
 .footer-text {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: px;
-    color: var(--text-color);
-    margin-bottom: 10px;
+  font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+  font-size: 16px; /* Pick any size you want */
+  color: #6ead6d;
+  margin-bottom: 10px;
+  font-weight: bold; /* or use a numeric value like 700 */
 }
-  
-  /* Contact icon container styles */
-  .contact-boxes {
-    display: flex;
-    justify-content: center; /* Centers the icons horizontally */
-    gap: 15px; /* Space between icons */
-    margin-top: 15px;
-  }
-  
-  /* Styling for each icon */
-  .contact-icon {
-    width: 40px;  /* Set a fixed size for the icons */
-    height: 40px;
-    cursor: pointer; /* Makes the icons clickable */
-    transition: transform 0.3s ease, filter 0.3s ease; /* Smooth hover effects */
-  }
-  
-  .contact-icon:hover {
-    transform: scale(1.1);  /* Slightly enlarges the icons when hovered */
-    filter: brightness(1.2); /* Slightly increases brightness when hovered */
-    transform: translateY(-5px); /* Moves button 10px up */
-  }
 
-  
+/* Contact icon container styles */
+.contact-boxes {
+  display: flex;
+  justify-content: right; /* Centers the icons horizontally */
+  gap: 15px; /* Space between icons */
+  margin-top: 15px;
+}
+
+/* Styling for each icon */
+.contact-icon {
+  width: 40px;  /* Set a fixed size for the icons */
+  height: 40px;
+  cursor: pointer; /* Makes the icons clickable */
+  transition: transform 0.3s ease, filter 0.3s ease; /* Smooth hover effects */
+}
+
+.contact-icon:hover {
+  transform: scale(1.1);  /* Slightly enlarges the icons when hovered */
+  filter: brightness(1.2); /* Slightly increases brightness when hovered */
+  transform: translateY(-5px); /* Moves button 10px up */
+}
 
 
-  /* BACKGROUND OVALS */
+
+
+/* BACKGROUND OVALS */
 
 /* Base styling for ovals */
 /* Style for the container that holds the ovals */
 .animate-display {
-  position: absolute;
-  height: 100vh; /* Full viewport height */
-  width: 100%;
-  overflow: hidden; /* Prevents any part of the ovals from overflowing */
-  z-index: -2; /* Ensure everything inside this container stays above the ovals */
+position: absolute;
+height: 100vh; /* Full viewport height */
+width: 100%;
+overflow: hidden; /* Prevents any part of the ovals from overflowing */
+z-index: -2; /* Ensure everything inside this container stays above the ovals */
 }
 
 /* General oval style */
 .oval {
-  position: absolute; /* Ensures precise positioning */
-  width: 1000px;  /* Wider width for pill shape */
-  height: 500px;  /* Shorter height for pill shape */
-  border-radius: 400px; /* Makes the edges fully rounded to form the pill */
-  animation: rotateOval 50s infinite linear; /* Rotation animation */
-  opacity: 0.7; /* Positions the ovals behind other content */
+position: absolute; /* Ensures precise positioning */
+width: 1000px;  /* Wider width for pill shape */
+height: 500px;  /* Shorter height for pill shape */
+border-radius: 400px; /* Makes the edges fully rounded to form the pill */
+animation: rotateOval 50s infinite linear; /* Rotation animation */
+opacity: 0.7; /* Positions the ovals behind other content */
 }
 
 /* Dark oval specific styles */
 .dark-oval {
-  background-color: var(--bg-d-oval); /* Dark Red */
-  top: -150px;
-  left: -500px;
-  /*transform: translate(-50%, -50%); /* Ensures the center of the oval aligns with the top-left edge */
+background-color: var(--bg-d-oval); /* Dark Red */
+top: -150px;
+left: -500px;
+/*transform: translate(-50%, -50%); /* Ensures the center of the oval aligns with the top-left edge */
 }
 
 /* Light oval specific styles */
 .light-oval {
-  background-color: var(--bg-l-oval); /* Light Blue */
-  bottom: -150px;
-  right: -500px;
-  /*transform: translate(50%, 50%); /* Ensures the center of the oval aligns with the bottom-right edge */
+background-color: var(--bg-l-oval); /* Light Blue */
+bottom: -150px;
+right: -500px;
+/*transform: translate(50%, 50%); /* Ensures the center of the oval aligns with the bottom-right edge */
 }
 
 /* Keyframes for rotating the ovals */
 @keyframes rotateOval {
-  0% {
-      transform: rotate(0deg);
-  }
-  100% {
-      transform: rotate(360deg);
-  }
+0% {
+    transform: rotate(0deg);
+}
+100% {
+    transform: rotate(360deg);
+}
 }

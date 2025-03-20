@@ -11,7 +11,7 @@ nltk.download('wordnet')
 
 
 # Load the trained spam detection model
-SVM = joblib.load("processing/svm.pkl")
+SVM = joblib.load("svm.pkl")
 
 app = Flask(__name__)
 CORS(app)
