@@ -5,6 +5,9 @@ from sklearn.svm import SVC
 from Preprocessing import preprocess_and_vectorize
 import tensorflow as tf
 import os
+import nltk
+nltk.download('wordnet')
+
 
 # Load the trained spam detection model
 SVM = joblib.load("svm.pkl")
@@ -34,6 +37,6 @@ def home():
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+    app.run(host="0.0.0.0", port=port, debug=True)
 
 
