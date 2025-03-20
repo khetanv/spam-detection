@@ -5,6 +5,7 @@ from sklearn.svm import SVC
 from Preprocessing import preprocess_and_vectorize
 import tensorflow as tf
 import os
+import numpy as np
 
 # Load the trained spam detection model
 SVM = joblib.load("processing/svm.pkl")
@@ -20,10 +21,10 @@ def classify_text():
         return jsonify({"error": "No input provided"}), 400
 
     input_text = data['text']
-
     embedded_text = preprocess_and_vectorize(input_text)
 
-    prediction = SVM.predict(embedded_text)
+    prediction = SVM.predict(embedded_text.reshape(1,-1))
+    print(prediction)
     predicted_class = 0 if prediction[0] == 0 else 1
 
     return jsonify(predicted_class)
