@@ -30,6 +30,7 @@ __pycache__/
 sklearn-env/
 tf-env/
 model/data/
+backend/venv310/
 /.venv/Lib/site-packages/_distutils_hack/__init__.py
 /.venv/Lib/site-packages/_distutils_hack/override.py
 /.venv/Lib/site-packages/absl/flags/__init__.py
