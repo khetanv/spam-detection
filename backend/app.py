@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import joblib
+from sklearn.svm import SVC
 from Preprocessing import preprocess_and_vectorize
 import tensorflow as tf
 import os
@@ -9,10 +10,7 @@ nltk.download('wordnet')
 
 
 # Load the trained spam detection model
-CNN = tf.keras.models.load_model("processing/spam_detection_model_CNN.keras")
-
-# Load the fitted SVD
-svd = joblib.load('processing/svd.pkl')
+SVM = joblib.load("svm.pkl")
 
 app = Flask(__name__)
 CORS(app)
@@ -27,10 +25,9 @@ def classify_text():
     input_text = data['text']
 
     embedded_text = preprocess_and_vectorize(input_text)
-    reduced_text = svd.transform(embedded_text)
 
-    prediction = CNN.predict(reduced_text, verbose=0)
-    predicted_class = int(prediction[0][0] > 0.5)
+    prediction = SVM.predict(embedded_text)
+    predicted_class = 0 if prediction[0] == 0 else 1
 
     return jsonify(predicted_class)
 

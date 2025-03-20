@@ -1,36 +1,34 @@
 /* Default (Light Mode) Variables */
 :root {
-  --bg-color: #dcdcd1bc; /* Soft light gray background */
-  --bg-l-oval: #7d7d7de7; /* Soft light gray background */
-  --bg-d-oval: #8c8c887a; /* Soft light gray background */
-  --text-color: rgb(50, 50, 50); /* Darker text color for readability */
-  --button-bg: #72b074fa; /* Soft green background for buttons */
-  --button-b: #3e633ffa; /* Soft green background for buttons */
-  --button-text: white; /* White button text */
-  --input-bg: #dcdcd1; /* Light input background */
-  --input-text: rgb(220, 220, 220); /* Dark input text */
-  --input-border: linear-gradient(to top, #37ecba 0%, #72afd3 100%); /* Light input border */
-  --button-shadow: #72afd3;
-  --button-switch: rgb(34, 34, 51);
-  --text-switch: #ffffff;
-
+    --bg-color: #dcdcd1bc; /* Soft light gray background */
+    --bg-l-oval: #7d7d7de7; /* Soft light gray background */
+    --bg-d-oval: #8c8c887a; /* Soft light gray background */
+    --text-color: rgb(50, 50, 50); /* Darker text color for readability */
+    --button-bg: #72b074fa; /* Soft green background for buttons */
+    --button-b: #3e633ffa; /* Soft green background for buttons */
+    --button-text: white; /* White button text */
+    --input-bg: #dcdcd1; /* Light input background */
+    --input-text: rgb(220, 220, 220); /* Dark input text */
+    --input-border: linear-gradient(to top, #37ecba 0%, #72afd3 100%); /* Light input border */
+    --button-shadow: #72afd3;
+    --button-switch: rgb(34, 34, 51);
+    --text-switch: #ffffff;
 }
 /* Dark Mode Variables */
 .dark-mode {
-  --bg-color: rgb(34, 34, 51); /* Dark purplish-blue background */
-  --bg-l-oval: rgb(101, 101, 137); /* Soft light gray background */
-  --bg-d-oval: rgb(54, 56, 78); /* Soft light gray background */
-  --text-color: rgb(220, 220, 220); /* Light gray text for readability */
-  --button-bg: #8e44ad; /* Dark purple button background */
-  --button-b: #432152; /* Dark purple button background */
-  --button-text: white; /* White button text */
-  --input-bg: #2c3e50; /* Darker input background */
-  --input-text: rgb(220, 220, 220); /* Light gray input text */
-  --input-border: linear-gradient(-45deg, #9b59b6, #3498db); /* Darker input border */
-  --button-shadow:  #3498db; /* Purple-blue shadow */
-  --button-switch: #dcdcd1;
-  --text-switch: #432152;
-
+    --bg-color: rgb(34, 34, 51); /* Dark purplish-blue background */
+    --bg-l-oval: rgb(101, 101, 137); /* Soft light gray background */
+    --bg-d-oval: rgb(54, 56, 78); /* Soft light gray background */
+    --text-color: rgb(220, 220, 220); /* Light gray text for readability */
+    --button-bg: #8e44ad; /* Dark purple button background */
+    --button-b: #432152; /* Dark purple button background */
+    --button-text: white; /* White button text */
+    --input-bg: #2c3e50; /* Darker input background */
+    --input-text: rgb(220, 220, 220); /* Light gray input text */
+    --input-border: linear-gradient(-45deg, #9b59b6, #3498db); /* Darker input border */
+    --button-shadow:  #3498db; /* Purple-blue shadow */
+    --button-switch: #dcdcd1;
+    --text-switch: #432152;
 }
 
 /* Example usage in the body */
