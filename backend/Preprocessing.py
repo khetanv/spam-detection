@@ -12,7 +12,7 @@ nltk.download('punkt')
 nltk.download('punkt_tab')
 nltk.download('stopwords')
 
-vectorizer = joblib.load("processing/tfidf_vectorizer.pkl")
+vectorizer = joblib.load("tfidf_vectorizer.pkl")
 
 
 def preprocess_and_vectorize(text):

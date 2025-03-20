@@ -1,13 +1,22 @@
 import { useState } from "react";
 import Input from "./Input.jsx";
+import Delete from './delete.jsx'
 
 function InputOutput() {
   const [activeInput, setActiveInput] = useState("text");
-  const [userInput, setUserInput] = useState("");
+  const [inputValue, setInputValue] = useState(""); // Store input value
   const [output, setOutput] = useState("");
 
+  const handleDelete = () => {
+    // setInputValue(""); // Clear input when delete is pressed
+    console.log("Delete button clicked");  // Debugging
+    setInputValue("");  // Clear input
+    setOutput("");  // Optional: Clear output
+};
+
+
   const handleSubmit = async () => {
-    const backendUrl = "http://127.0.0.1:5000/predict";
+    const backendUrl = "https://nice-glacier-4faaaf110eb04d14ac26b47d0a782e61.azurewebsites.net/predict";
 
     try {
       const response = await fetch(backendUrl, {
@@ -15,7 +24,7 @@ function InputOutput() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ text: userInput }),
+        body: JSON.stringify({ text: inputValue }),
       });
 
       if (!response.ok) {
@@ -31,51 +40,57 @@ function InputOutput() {
   };
 
   return (
-    <div className="input-output">
-      {/* Left side: buttons on top, input below, Predict button below input */}
-      <div className="left-panel">
-        <div className="switch-buttons">
-          <button className="text" onClick={() => setActiveInput("text")}>
-            Text
-          </button>
-          <button className="twitter" onClick={() => setActiveInput("twitter")}>
-            Twitter
-          </button>
-        </div>
+    <div className="input-output"> {/* Add the class here */}
 
         <div className="input-container">
-          {activeInput === "text" ? (
-            <Input
-              placeholder="Type here to check for spam"
-              userInput={userInput}
-              setUserInput={setUserInput}
-            />
-          ) : (
-            <Input
-              placeholder="Enter Twitter Link to check for spam"
-              userInput={userInput}
-              setUserInput={setUserInput}
-            />
-          )}
+            
+            <div className="switch-buttons">
+                <button className={`text ${activeInput === "text" ? "pressed" : ""}`}  
+                    onClick={() => setActiveInput("text")}>Text
+                </button>
+                <button className={`twitter ${activeInput === "twitter" ? "pressed" : ""}`} 
+                    onClick={() => setActiveInput("twitter")}>Twitter
+                </button>
+            </div>
+
+            {activeInput === "text" ? (
+                <Input
+                    placeholder="Type here to check for spam"
+                    userInput={inputValue}  
+                    setUserInput={setInputValue} 
+                    onChange={(e) => setInputValue(e.target.value)} // Update input value
+                />
+            ) : (
+                <Input
+                    placeholder="Enter Twitter Link to check for spam"
+                    userInput={inputValue}  
+                    setUserInput={setInputValue} 
+                    onChange={(e) => setInputValue(e.target.value)} // Update input value
+                />
+            )}
+
+            <Delete onDelete={handleDelete} />
+
+            <button className="enter-button" type="submit" onClick={handleSubmit}>Predict</button>
+
         </div>
 
-        <button className="enter-button" type="submit" onClick={handleSubmit}>
-          Predict
-        </button>
-      </div>
+        
+        {/* <Delete onDelete={handleDelete} />
 
-      {/* Right side: output box */}
-      <div className="output-container">
-        <h2>
-          {output === 1
-            ? "This message is spam!"
-            : output === 0
-            ? "This message is not spam"
-            : "Waiting for input..."}
-        </h2>
-      </div>
+        <div className="switch-buttons">
+            <button className="text" onClick={() => setActiveInput("text")}>Text</button>
+            <button className="twitter" onClick={() => setActiveInput("twitter")}>Twitter</button>
+        </div> */}
+
+        <div className="output-container">
+            <h2>
+                {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
+            </h2>
+        </div>
     </div>
-  );
+);
 }
+
 
 export default InputOutput;
