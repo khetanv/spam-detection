@@ -7,7 +7,6 @@ function NavBar() {
       <div className="nav-left">
         <h1 className="site-title">SPAM DETECTION</h1>
       </div>
-
       <div className="nav-center">
         <a href="/about">/about</a>
         <a href="/sustainability">/sustainability</a>
