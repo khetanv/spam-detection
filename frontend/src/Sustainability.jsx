@@ -30,7 +30,6 @@ function Sustainability() {
           <li>sustainability course</li>
           </ul>
       </div>
-      <Footer />
     </>
   );
 }

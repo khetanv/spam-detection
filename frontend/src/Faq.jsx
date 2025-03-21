@@ -6,7 +6,6 @@ import Footer from './Footer.jsx';
 function Faq() {
   return (
     <>
-      <DarkMode />
       <div className="about-container">
         <h1>FAQ</h1>
         <p>
@@ -30,7 +29,6 @@ function Faq() {
             This approach allows the model to evaluate the input text and output a probability score indicating the likelihood of spam.)</li>
         </ul>
       </div>
-      <Footer />
     </>
   );
 }
