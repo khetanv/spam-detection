@@ -442,7 +442,7 @@ right: -500px;
 .about-container {
   padding: 50px;
   margin: auto; 
-  margin-top: 100px !important;
+  /* margin-top: 100px !important; */
   max-width: 800px;
   background-color: var(--input-bg);
   color: var(--text-color);
