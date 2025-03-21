@@ -5,7 +5,7 @@ function NavBar() {
   return (
     <nav className="navbar">
       <div className="nav-left">
-        <a href='/' className="site-title">SPAM DETECTION</a>
+        <Link to="/" className="site-title">SPAM DETECTION</Link>
       </div>
       <div className="nav-center">
         <Link to="/about">/about</Link>

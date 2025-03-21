@@ -43,6 +43,10 @@
   margin: 1rem auto;        /* Auto horizontal margin centers the bar */
   border-radius: 30px;      /* Rounded corners */
   background-color: var(--input-bg);
+  /* Basic layout */
+  display: flex;
+  align-items: center;
+  padding: 1rem 2rem;
   
   /* Left section: site title */
   .nav-left .site-title {
@@ -51,6 +55,7 @@
     font-weight: 700;         /* Bold */
     margin: 0;
     color: #000000;
+    text-decoration: none;
   }
   
   /* Center section: links */
