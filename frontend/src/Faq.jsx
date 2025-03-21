@@ -1,7 +1,7 @@
-import React from 'react';
-import NavBar from './NavBar.jsx';
-import DarkMode from './darkMode.jsx';
-import Footer from './Footer.jsx';
+// import React from 'react';
+// import NavBar from './NavBar.jsx';
+// import DarkMode from './darkMode.jsx';
+// import Footer from './Footer.jsx';
 
 function Faq() {
   return (

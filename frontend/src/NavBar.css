@@ -3,7 +3,7 @@
   --bg-color: #dcdcd1bc; /* Soft light gray background */
   --bg-l-oval: #7d7d7de7; /* Soft light gray background */
   --bg-d-oval: #8c8c887a; /* Soft light gray background */
-  --text-color: rgb(50, 50, 50); /* Darker text color for readability */
+  --text-color: 000000fa; /* Darker text color for readability */
   --button-bg: #72b074fa; /* Soft green background for buttons */
   --button-b: #3e633ffa; /* Soft green background for buttons */
   --button-text: white; /* White button text */
@@ -54,7 +54,7 @@
     font-size: 2.3rem;        /* Bigger font */
     font-weight: 700;         /* Bold */
     margin: 0;
-    color: #000000;
+    color: var(--text-color);
     text-decoration: none;
   }
   
@@ -72,7 +72,7 @@
     font-size: 1.25rem;   /* Increase as needed (e.g., 1.2rem) */
     font-weight: 700;  /* Bold */
     text-decoration: none;
-    color: #000000fa;
+    color: var(--text-color);;
   }
   
   .nav-center a:hover {

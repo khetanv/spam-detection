@@ -1,5 +1,6 @@
 .about-container {
     padding: 50px;
+    margin-top: 140px !important;
     margin: auto;
     max-width: 800px;
     background-color: var(--input-bg);
