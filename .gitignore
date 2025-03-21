@@ -13,6 +13,7 @@ dist-ssr
 *.local
 
 # Editor directories and files
+backend/vevn310/
 .vscode/*
 !.vscode/extensions.json
 .idea
