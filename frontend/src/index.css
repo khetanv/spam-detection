@@ -38,7 +38,7 @@ body {
   /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
   font-family: 'Fira Code', Consolas, 'Courier New', monospace;
   transition: background-color 0.3s, color 0.3s ease;
-  overflow: hidden;
+  overflow: auto;
 }
 
 /* Container for logo and title */

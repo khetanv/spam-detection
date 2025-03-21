@@ -48,7 +48,7 @@ import InputOutput from './InputOutput.jsx';
 import Footer from './Footer.jsx';
 import About from './About.jsx';
 import Sustainability from './Sustainability.jsx';
-import Faq from "./Faq.jsx" 
+import Faq from "./faq.jsx" 
 
 function App() {
   return (
@@ -62,7 +62,7 @@ function App() {
         <Route path="/Sustainability" element={<Sustainability />} />
         <Route path="/" element={<InputOutput />} />
         <Route path="/faq" element={<Faq />} />
-        <Route path="/SpamDetection" element={<SpamDetection />} />
+        {/* <Route path="/SpamDetection" element={<SpamDetection />} /> */}
       </Routes>
       <Footer />
     </Router>

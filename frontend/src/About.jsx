@@ -7,7 +7,6 @@ import Footer from './Footer.jsx';
 function About() {
   return (
     <>
-      <DarkMode />
       <div className="about-container">
         <h1>About This Project</h1>
         <p>
@@ -41,7 +40,6 @@ function About() {
           <li>Microsoft Azure (Deployment)</li>
         </ul>
       </div>
-      <Footer />
     </>
   );
 }
