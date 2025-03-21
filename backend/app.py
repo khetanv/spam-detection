@@ -5,6 +5,10 @@ from sklearn.svm import SVC
 from Preprocessing import preprocess_and_vectorize
 import tensorflow as tf
 import os
+import numpy as np
+import nltk
+nltk.download('wordnet')
+
 
 # Load the trained spam detection model
 SVM = joblib.load("svm.pkl")
@@ -20,10 +24,10 @@ def classify_text():
         return jsonify({"error": "No input provided"}), 400
 
     input_text = data['text']
-
     embedded_text = preprocess_and_vectorize(input_text)
 
-    prediction = SVM.predict(embedded_text)
+    prediction = SVM.predict(embedded_text.reshape(1,-1))
+    print(prediction)
     predicted_class = 0 if prediction[0] == 0 else 1
 
     return jsonify(predicted_class)
@@ -34,6 +38,6 @@ def home():
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=port)
+    app.run(host="0.0.0.0", port=port, debug=True)
 
 
