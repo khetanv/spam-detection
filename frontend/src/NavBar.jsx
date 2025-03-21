@@ -1,4 +1,5 @@
 import './NavBar.css'; // See CSS below
+import './About.jsx'
 
 function NavBar() {
   return (
