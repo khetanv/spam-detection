@@ -5,6 +5,7 @@ import Delete from './delete.jsx'
 function InputOutput() {
   const [activeInput, setActiveInput] = useState("text");
   const [inputValue, setInputValue] = useState(""); // Store input value
+  const [model, setModel] = useState("");
   const [output, setOutput] = useState("");
 
   const handleDelete = () => {
@@ -46,10 +47,12 @@ function InputOutput() {
             
             <div className="switch-buttons">
                 <button className={`text ${activeInput === "text" ? "pressed" : ""}`}  
-                    onClick={() => setActiveInput("text")}>Text
+                    onClick={() => setActiveInput("text")}>
+                      Text
                 </button>
                 <button className={`twitter ${activeInput === "twitter" ? "pressed" : ""}`} 
-                    onClick={() => setActiveInput("twitter")}>Twitter
+                    onClick={() => setActiveInput("twitter")}>
+                      Twitter
                 </button>
             </div>
 
@@ -84,6 +87,14 @@ function InputOutput() {
         </div> */}
 
         <div className="output-container">
+            <div className="model-switcher">
+                <button className="button" onClick={() => setModel("SVM")}>
+                  SVM
+                </button>
+                <button className="button" onClick={() => setModel("CNN")}> 
+                  CNN
+                </button>
+            </div>
             <h2>
                 {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
             </h2>
