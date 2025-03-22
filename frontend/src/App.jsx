@@ -43,6 +43,7 @@
 // export default App;
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import NavBar from './NavBar.jsx';
+// import Background from './Background-Ovals.jsx'
 import DarkMode from './darkMode.jsx';
 import InputOutput from './InputOutput.jsx';
 import Footer from './Footer.jsx';
@@ -53,6 +54,7 @@ import Faq from "./faq.jsx"
 function App() {
   return (
     <Router>
+      {/* <Background /> */}
       <NavBar />
       <DarkMode />
       <Routes>

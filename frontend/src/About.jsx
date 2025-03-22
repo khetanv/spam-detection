@@ -1,8 +1,8 @@
-import React from 'react';
-import NavBar from './NavBar.jsx';
-import DarkMode from './darkMode.jsx';
-import Footer from './Footer.jsx';
-//import '/About.css'
+// import React from 'react';
+// import NavBar from './NavBar.jsx';
+// import DarkMode from './darkMode.jsx';
+// import Footer from './Footer.jsx';
+// import '/About.css'
 
 function About() {
   return (
@@ -16,7 +16,7 @@ function About() {
 
         <h2>Our Team</h2>
         <ul>
-          <li>Elizabeth O'Sullivan (Team Lead & Documentation)</li>
+          <li>Elizabeth O&apos;Sullivan (Team Lead & Documentation)</li>
           <li>Vansh Khetan (Product Owner)</li>
           <li>Harry Fitzpatrick (Backend Team Lead)</li>
           <li>Arnav Sanghi (Frontend Team Lead)</li>
