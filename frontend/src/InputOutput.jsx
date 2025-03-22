@@ -5,7 +5,7 @@ import Delete from './delete.jsx'
 function InputOutput() {
   const [activeInput, setActiveInput] = useState("text");
   const [inputValue, setInputValue] = useState(""); // Store input value
-  const [model, setModel] = useState("");
+  const [model, setModel] = useState("SVM");
   const [output, setOutput] = useState("");
 
   const handleDelete = () => {
@@ -25,7 +25,8 @@ function InputOutput() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ text: inputValue }),
+        body: JSON.stringify({ text: inputValue,
+                               model: model }),
       });
 
       if (!response.ok) {
@@ -88,10 +89,10 @@ function InputOutput() {
 
         <div className="output-container">
             <div className="model-switcher">
-                <button className="button" onClick={() => setModel("SVM")}>
+                <button className={`text ${model === "SVM" ? "pressed" : ""}`} onClick={() => setModel("SVM")}>
                   SVM
                 </button>
-                <button className="button" onClick={() => setModel("CNN")}> 
+                <button className={`twitter ${model === "CNN" ? "pressed" : ""}`} onClick={() => setModel("CNN")}> 
                   CNN
                 </button>
             </div>
