@@ -17,88 +17,57 @@ Team Members:
 # Backend Setup
 
 Prerequisites
+
     Python 3.9, 3.10, or 3.11
     Flask and other dependencies (specified in requirements.txt)
 
 Check Python & pip
+
     python --version
     pip --version
 
 Navigate to the backend Directory
+
     cd backend
 
 Create & Activate a Virtual Environment (recommended)
+
     python -m venv venv
     # macOS/Linux
     source venv/bin/activate
-    # Windows
     venv\Scripts\activate
 
 Install Dependencies
+
     pip install -r requirements.txt
 
 Run the Backend Server
+
     python app.py
 
 The server should be running at http://localhost:5000.
 
-
-
 # Frontend Setup
 Prerequisites
+
     Node.js (v16+)
     npm
 
 Check Node & npm
+
     node -v
     npm -v
 
 Navigate to the frontend Directory
+
     cd frontend
 
 Install Dependencies
+
     npm install
 
 Start the Frontend Development Server
+
     npm run dev
 
 The frontend should be running at http://localhost:3000.
-
-
-
-# Model Setup
-Prerequisites:
-Install Python and pip on your machine (any python version 3 will work, we use 3.12.8)
-
-Check your python version:
--> python
-
-Create a virtual environment to hold dependencies (recommended to prevent version conflicts but 
-if you would like to install dependencies locally follow the install steps in a terminal of your choice):
--> python -m venv tf-env   ("tf-env" is the name of the environment, can be changed if you like)
-
-Activate the virtual environment:
--> tf-env/Scripts/activate
-(You should now see the name of you environment next to the command line)
-
-Install dependencies:
--> pip install tensorflow
--> pip install pandas
--> pip install nltk
-(add more as we use them)
-
-Finally, run the model code from the virtual environment. 
-NOTE: If you would like to run the code in VSCode, you must select the virtual environment as the interpreter.
-To do this, press CRTL + SHIFT + P and search for "Python: Select Interpreter". Choose the correct environment and 
-run your code!
-
-# Dataset Documentation
-We sourced our training data from the paper "Seven Months with the Devils: A Long-Term Study of Content Polluters on Twitter" 
-published in ICWSM 2011. The original dataset, which can be found in "model/data" contains over 2 million spam tweets and 
-over 3 million ligitimate tweets. We have chosen 600,000 legitimate tweets and 120,000 spam tweets to make up our training,
-testing, and verification data. This data was then shuffled to ensure proper distribution of spam and legitimate tweets.
-The file "raw_data.csv" contains these tweets.
-
-## Dataset Format
-A 0 represents a legitimate tweet
-A 1 represents a spam tweet

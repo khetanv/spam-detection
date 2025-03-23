@@ -60,9 +60,7 @@ function App() {
       <Routes>
         <Route path="/" element={<InputOutput />} />
         <Route path="/about" element={<About />} />
-        <Route path="/" element={<InputOutput />} />
         <Route path="/Sustainability" element={<Sustainability />} />
-        <Route path="/" element={<InputOutput />} />
         <Route path="/faq" element={<Faq />} />
         {/* <Route path="/SpamDetection" element={<SpamDetection />} /> */}
       </Routes>
