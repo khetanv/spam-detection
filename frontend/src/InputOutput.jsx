@@ -2,14 +2,14 @@ import { useState } from "react";
 import Input from "./Input.jsx";
 import Delete from './delete.jsx'
 
-import SusBox from './Error-Box.jsx';
+//import SusBox from './Error-Box.jsx';
 
 function InputOutput() {
   const [activeInput, setActiveInput] = useState("text");
   const [inputValue, setInputValue] = useState(""); // Store input value
   const [output, setOutput] = useState("");
 
-  const [showInfo, setShowInfo] = useState(false);
+  //const [showInfo, setShowInfo] = useState(false);
 
   const handleDelete = () => {
     // setInputValue(""); // Clear input when delete is pressed
@@ -20,7 +20,7 @@ function InputOutput() {
 
 
   const handleSubmit = async () => {
-    setShowInfo(true); // Show the pop-up when clicking the button
+    //setShowInfo(true); // Show the pop-up when clicking the button
 
     const backendUrl = "https://nice-glacier-4faaaf110eb04d14ac26b47d0a782e61.azurewebsites.net/predict";
 
@@ -81,7 +81,7 @@ function InputOutput() {
               <button className="enter-button" type="submit" onClick={handleSubmit}>Predict</button>
 
               {/* Show the Info component when showInfo is true */}
-              {showInfo && <SusBox onClose={() => setShowInfo(false)} />}
+              {/* {showInfo && <SusBox onClose={() => setShowInfo(false)} />} */}
             </div>
 
         </div>
