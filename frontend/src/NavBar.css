@@ -3,7 +3,7 @@
   --bg-color: #dcdcd1bc; /* Soft light gray background */
   --bg-l-oval: #7d7d7de7; /* Soft light gray background */
   --bg-d-oval: #8c8c887a; /* Soft light gray background */
-  --text-color: rgb(50, 50, 50); /* Darker text color for readability */
+  --text-color: 000000fa; /* Darker text color for readability */
   --button-bg: #72b074fa; /* Soft green background for buttons */
   --button-b: #3e633ffa; /* Soft green background for buttons */
   --button-text: white; /* White button text */
@@ -43,39 +43,39 @@
   margin: 1rem auto;        /* Auto horizontal margin centers the bar */
   border-radius: 30px;      /* Rounded corners */
   background-color: var(--input-bg);
-  
   /* Basic layout */
   display: flex;
   align-items: center;
   padding: 1rem 2rem;
-}
-
-/* Left section: site title */
-.nav-left .site-title {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 2.3rem;        /* Bigger font */
-  font-weight: 700;         /* Bold */
-  margin: 0;
-  color: #2d824f;
-}
-
-/* Center section: links */
-.nav-center {
-  display: flex;
-  justify-content: flex-end; /* Move the links to the right */
-  gap: 2rem;                 /* Space between links */
-  margin-left: auto;         /* Pushes the links as far right as possible */
-}
-
-/* Link styling */
-.nav-center a {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 1.25rem;   /* Increase as needed (e.g., 1.2rem) */
-  font-weight: 700;  /* Bold */
-  text-decoration: none;
-  color: var(--text-color);
-}
-
-.nav-center a:hover {
-  text-decoration: underline;
+  
+  /* Left section: site title */
+  .nav-left .site-title {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 2.3rem;        /* Bigger font */
+    font-weight: 700;         /* Bold */
+    margin: 0;
+    color: var(--text-color);
+    text-decoration: none;
+  }
+  
+  /* Center section: links */
+  .nav-center {
+    display: flex;
+    justify-content: flex-end; /* Move the links to the right */
+    gap: 2rem;                 /* Space between links */
+    margin-left: auto;         /* Pushes the links as far right as possible */
+  }
+  
+  /* Link styling */
+  .nav-center a {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 1.25rem;   /* Increase as needed (e.g., 1.2rem) */
+    font-weight: 700;  /* Bold */
+    text-decoration: none;
+    color: var(--text-color);;
+  }
+  
+  .nav-center a:hover {
+    text-decoration: underline;
+  }
 }
