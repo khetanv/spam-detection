@@ -27,7 +27,7 @@ def classify_text():
     input_text = data['text']
     input_model = data['model']
     model = SVM if input_model == "SVM" else CNN
-    embedded_text = preprocess_and_vectorize(input_text)
+    embedded_text = preprocess_and_vectorize(input_text) if input_model == "SVM" else input_text
 
     prediction = model.predict(embedded_text.reshape(1,-1))
     print(prediction)
