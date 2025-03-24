@@ -84,15 +84,9 @@ def preprocess_for_cnn(texts, tokenizer, maxlen=100):
     Returns:
     - numpy array of padded token sequences ready for CNN
     """
-    from TextPreprocessingUtils import preprocess_text  # local import to avoid circular issues
-
-    # Step 1: Apply your text preprocessing (stopwords, lemmatization, etc.)
+    from TextPreprocessingUtils import preprocess_text  
     cleaned = [preprocess_text(t) for t in texts]
-
-    # Step 2: Tokenize
     sequences = tokenizer.texts_to_sequences(cleaned)
-
-    # Step 3: Pad
     padded = pad_sequences(sequences, maxlen=maxlen, padding='post', truncating='post')
 
     return padded
