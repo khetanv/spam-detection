@@ -8,7 +8,6 @@ function InputOutput() {
   const [activeInput, setActiveInput] = useState("text");
   const [inputValue, setInputValue] = useState(""); // Store input value
   const [model, setModel] = useState("SVM");
-  const [output, setOutput] = useState("");
 
   const [showInfo, setShowInfo] = useState(false);
 
