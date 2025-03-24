@@ -7,6 +7,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split
 from nltk.stem import WordNetLemmatizer
 import pandas as pd
+from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 
 #Text Preprocessing
@@ -68,3 +69,30 @@ def vectorize_text_data(data_csv_path):
 
     print("TF-IDF vectorization completed, and data saved successfully!")
     return xtrain, xtest, ytrain, ytest
+
+
+
+def preprocess_for_cnn(texts, tokenizer, maxlen=100):
+    """
+    Preprocess a list of raw text strings for CNN model input.
+
+    Parameters:
+    - texts: list or Series of raw message strings
+    - tokenizer: fitted Keras Tokenizer
+    - maxlen: max sequence length (default = 100)
+
+    Returns:
+    - numpy array of padded token sequences ready for CNN
+    """
+    from TextPreprocessingUtils import preprocess_text  # local import to avoid circular issues
+
+    # Step 1: Apply your text preprocessing (stopwords, lemmatization, etc.)
+    cleaned = [preprocess_text(t) for t in texts]
+
+    # Step 2: Tokenize
+    sequences = tokenizer.texts_to_sequences(cleaned)
+
+    # Step 3: Pad
+    padded = pad_sequences(sequences, maxlen=maxlen, padding='post', truncating='post')
+
+    return padded
