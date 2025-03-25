@@ -58,7 +58,7 @@ def vectorize_text_data(data_csv_path):
 
     print("Splitting data into training and testing sets...")
     xtrain, xtest, ytrain, ytest = train_test_split(
-        df_embed, spam_labels, test_size=0.2, random_state=42
+        df_embed, spam_labels, test_size=0.35, random_state=42
     )
 
     print("TF-IDF vectorization completed, and data saved successfully!")
