@@ -128,10 +128,6 @@ color: var(--text-switch) !important;
 
 
 
-
-
-
-
 /* Code for Delete Button */
 .delete-button {
   top: -60px;
@@ -467,7 +463,8 @@ right: -500px;
   flex-direction: row;
   align-items: center;
   justify-content: start;
-  background: #3bac5d;
+  /*background: #3bac5d;*/
+  background: #dcdcd1;
   border-radius: 8px;
   box-shadow: 0px 0px 5px -3px #111;
 
@@ -511,5 +508,5 @@ right: -500px;
 }
 
 .sus__close path {
-  fill: #fff;
+  fill: #000000;
 }

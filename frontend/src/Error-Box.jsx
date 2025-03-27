@@ -1,4 +1,5 @@
-import Leaf from './assets/leaf-svgrepo-com.svg'
+//import Leaf from './assets/leaf-svgrepo-com.svg'
+import Leaf from './assets/leaf.svg'
 import PropTypes from "prop-types";
 
 function Info(props){
