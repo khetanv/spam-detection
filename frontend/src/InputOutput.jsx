@@ -1,13 +1,15 @@
 import { useState } from "react";
 import Input from "./Input.jsx";
-import Delete from './delete.jsx'
+import Delete from './delete.jsx';
 
 //import SusBox from './Error-Box.jsx';
+import info from './assets/info_button.png';
 
 function InputOutput() {
   const [activeInput, setActiveInput] = useState("text");
   const [inputValue, setInputValue] = useState(""); // Store input value
   const [output, setOutput] = useState("");
+  const [stats, setStats] = useState(false);
 
   //const [showInfo, setShowInfo] = useState(false);
 
@@ -95,6 +97,29 @@ function InputOutput() {
         </div> */}
 
         <div className="output-container">
+            {stats ? (<div className="stats-popup">
+                        <h2>
+                          Model Stats
+                        </h2>
+                        <p>
+                          Accuracy:
+                        </p>
+                        <p>
+                          Precision:
+                        </p>
+                        <p>
+                          Recall:
+                        </p>
+                        <p>
+                          F1:
+                        </p>
+                      </div>) : null}
+            <img src={info}
+                  alt='Info'
+                  className='info-button'
+                  onMouseOver={() => setStats(true)}
+                  onMouseOut={() => setStats(false)}>
+            </img>
             <h2>
                 {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
             </h2>
