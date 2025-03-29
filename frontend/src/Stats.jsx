@@ -20,7 +20,7 @@ function Stats(props) {
 
   return (
     <div>
-      {stats && (
+      {/* {stats && ( */}
         <div className={`stats-popup ${stats ? "expand" : "collapse"}`}>
           {/* Accuracy, Precision, Recall will have the same value */}
 
@@ -53,7 +53,7 @@ function Stats(props) {
         </div>
         
     </div>
-    )}
+    {/* )} */}
 
       <img
         src={info}
