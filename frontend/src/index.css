@@ -8,6 +8,7 @@
     --button-b: #3e633ffa; /* Soft green background for buttons */
     --button-text: white; /* White button text */
     --input-bg: #dcdcd1; /* Light input background */
+    --stats-bg: #d1d1bf;
     --input-text: rgb(220, 220, 220); /* Dark input text */
     --input-border: linear-gradient(to top, #37ecba 0%, #72afd3 100%); /* Light input border */
     --button-shadow: #72afd3;
@@ -174,6 +175,7 @@ color: var(--text-switch) !important;
 
 /* Output container with gradient blur shadow */
 .output-container {
+  position: relative;
   width: 500px; /* Fixed width */
   height: 200px; /* Fixed height */
   resize: none; /* Prevent resizing */
@@ -189,6 +191,45 @@ color: var(--text-switch) !important;
   flex-direction: column; /* Stack input and button vertically */
   align-items: center; /* Center input and button */
   justify-content: center;
+}
+
+@keyframes stats-animation {
+  from {width: 0px;}
+  to  {width: 150px;}
+}
+
+.stats-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  position: absolute;
+  height: 200px;
+  width: 150px;
+  left: 530px;
+  border: 2px solid var(--input-border);
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--stats-bg);
+  animation-name: stats-animation;
+  animation-duration: 0.5s;
+  overflow: hidden;
+}
+
+.stats-popup h2 {
+  font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+  font-size: 18px;
+}
+
+.info-button {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  top: 15px;
+  right: 15px;
+}
+
+.info-button:hover {
+  transform: scale(110%);
 }
 
 /* Spam text box with gradient blur shadow effect */
@@ -356,7 +397,7 @@ color: var(--text-switch) !important;
 .footer-text {
     font-family: 'Fira Code', Consolas, 'Courier New', monospace;
     font-size: 16px; /* Pick any size you want */
-    color: #000000;
+    color: var(--text-color);
     margin-bottom: 10px;
     font-weight: bold; /* or use a numeric value like 700 */
 }
