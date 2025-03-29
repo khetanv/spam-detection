@@ -46,9 +46,9 @@ function Stats(props) {
         </div>
 
         <div className="stat-item">
-            <p>F1 Score: <span style={{ color: getColor(props.f1) }}>{props.f1}</span></p>
+            <p>F1 Score: <span style={{ color: getColor(props.f1 * 100) }}>{props.f1}</span></p>
             <div className="progress-bar-container">
-            <div className="progress-bar" style={{ width: `${props.f1}%`, backgroundColor: getColor(props.f1) }}></div>
+            <div className="progress-bar" style={{ width: `${props.f1 * 100}%`, backgroundColor: getColor(props.f1 * 100) }}></div>
             </div>
         </div>
         
