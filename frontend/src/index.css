@@ -193,27 +193,44 @@ color: var(--text-switch) !important;
   justify-content: center;
 }
 
-@keyframes stats-animation {
+
+
+@keyframes stats-animation-expand {
   from {width: 0px;}
-  to  {width: 150px;}
+  to {width: 500px;}
+}
+
+@keyframes stats-animation-collapse {
+  from {width: 500px;}
+  to {width: 0px;}
 }
 
 .stats-popup {
   display: flex;
   flex-direction: column;
-  align-items: left;
+  align-items: flex-start; /* Align items to the left */
   position: absolute;
+  top: 100%; /* Position below the output_container */
+  left: 0; /* Align with the left side of the output_container */
+  margin-top: 10px; /* Optional: Add some spacing between the output container and the popup */
   height: 200px;
-  width: 150px;
-  left: 530px;
+  width: 500px; /* Initial width for expansion */
   border: 2px solid var(--input-border);
   padding: 10px;
   border-radius: 10px;
   background-color: var(--stats-bg);
-  animation-name: stats-animation;
-  animation-duration: 0.5s;
+  animation-duration: 0.6s;
   overflow: hidden;
 }
+
+.stats-popup.expand {
+  animation-name: stats-animation-expand;
+}
+
+.stats-popup.collapse {
+  animation-name: stats-animation-collapse;
+}
+
 
 .stats-popup h2 {
   font-family: 'Fira Code', Consolas, 'Courier New', monospace;
@@ -230,6 +247,11 @@ color: var(--text-switch) !important;
 
 .info-button:hover {
   transform: scale(110%);
+}
+
+/* Active effect */
+.info-button:active {
+  transform: scale(0.98);
 }
 
 /* Spam text box with gradient blur shadow effect */
