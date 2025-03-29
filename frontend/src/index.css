@@ -257,7 +257,7 @@ color: var(--text-switch) !important;
   top: 100%; /* Position below the output_container */
   left: 0; /* Align with the left side of the output_container */
   margin-top: 10px; /* Optional: Add some spacing between the output container and the popup */
-  height: 100px;
+  height: 120px;
   width: 500px; /* Initial width for expansion */
   border: 2px solid var(--input-border);
   padding: 10px;
@@ -273,7 +273,6 @@ color: var(--text-switch) !important;
 
 .stats-popup p {
   font-size: 16px;
-  font-weight: bold;
 }
 
 .stats-popup.expand {
@@ -282,12 +281,6 @@ color: var(--text-switch) !important;
 
 .stats-popup.collapse {
   animation-name: stats-animation-collapse;
-}
-
-.stats-popup h2 {
-  grid-column: span 2; /* Make the heading span across both columns */
-  font-family: 'Fira Code', Consolas, 'Courier New', monospace;
-  font-size: 20px;
 }
 
 .info-button {
@@ -305,6 +298,25 @@ color: var(--text-switch) !important;
 /* Active effect */
 .info-button:active {
   transform: scale(0.98);
+}
+
+
+.stat-item {
+  margin-top: -10px;
+  font-size: 10px;
+}
+
+.progress-bar-container {
+  width: 110%;
+  height: 10px;
+  background-color: #ddd; /* Light gray background */
+  border-radius: 5px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.5s ease-in-out;
 }
 
 
@@ -493,9 +505,10 @@ color: var(--text-switch) !important;
 .footer-container {
   text-align: right;
   padding-right: 165px;
-  margin-top: 50px;               /* Adjust spacing as needed */
+  margin-top: 60px;               /* Adjust spacing as needed */
   border-top: 1px solid #000000; /* A green line above the footer */
   padding-top: 10px;             /* Space between the line and the footer text */
+  padding-bottom: 10px;             /* Space between the line and the footer text */
 }
 /* Footer text styling */
 .footer-text {
@@ -582,6 +595,7 @@ right: -500px;
 
 .about-container {
   padding: 50px;
+  margin-top: 50px !important;
   margin: auto; 
   /* margin-top: 100px !important; */
   max-width: 800px;
