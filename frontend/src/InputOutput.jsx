@@ -9,6 +9,7 @@ import SusBox from './Error-Box.jsx';
 function InputOutput() {
   const [activeInput, setActiveInput] = useState("text");
   const [inputValue, setInputValue] = useState(""); // Store input value
+  const [model, setModel] = useState("SVM");
   const [output, setOutput] = useState("");
 
   const [showInfo, setShowInfo] = useState(false);
@@ -32,7 +33,8 @@ function InputOutput() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ text: inputValue }),
+        body: JSON.stringify({ text: inputValue,
+                               model: model }),
       });
 
       if (!response.ok) {
@@ -54,10 +56,12 @@ function InputOutput() {
             
             <div className="switch-buttons">
                 <button className={`text ${activeInput === "text" ? "pressed" : ""}`}  
-                    onClick={() => setActiveInput("text")}>Text
+                    onClick={() => setActiveInput("text")}>
+                      Text
                 </button>
                 <button className={`twitter ${activeInput === "twitter" ? "pressed" : ""}`} 
-                    onClick={() => setActiveInput("twitter")}>Twitter
+                    onClick={() => setActiveInput("twitter")}>
+                      Twitter
                 </button>
             </div>
 
@@ -91,6 +95,14 @@ function InputOutput() {
   
         <div className="output-container">
             <Stats accuracy={85} precision={65} recall={20} f1={0.6} />
+            <div className="model-switcher">
+                <button className={`text ${model === "SVM" ? "pressed" : ""}`} onClick={() => setModel("SVM")}>
+                  SVM
+                </button>
+                <button className={`twitter ${model === "CNN" ? "pressed" : ""}`} onClick={() => setModel("CNN")}> 
+                  CNN
+                </button>
+            </div>
             <h2>
                 {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
             </h2>
