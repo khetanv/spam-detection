@@ -7,7 +7,7 @@ from backend.TextPreprocessingUtils import vectorize_text_data
 
 xtrain, xtest, ytrain, ytest = vectorize_text_data("model/data/raw_data.csv")
 
-svm = SVC(kernel='rbf', C=1.0, class_weight='balanced')
-svm.fit(xtest.to_numpy(), ytest.to_numpy())
+svm = SVC(kernel='rbf', C=1.0, class_weight='balanced', verbose=True)
+svm.fit(xtrain.to_numpy(), ytrain.to_numpy())
 
 joblib.dump(svm, 'svm.pkl')
