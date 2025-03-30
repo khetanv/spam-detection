@@ -11,7 +11,10 @@ function InputOutput() {
   const [inputValue, setInputValue] = useState(""); // Store input value
   const [model, setModel] = useState("SVM");
   const [output, setOutput] = useState("");
-
+  const [accuracy, setAccuracy] = useState(0);
+  const [precision, setPrecision] = useState(0);
+  const [recall, setRecall] = useState(0);
+  const [f1, setF1] = useState(0);
   const [showInfo, setShowInfo] = useState(false);
 
   const handleDelete = () => {
@@ -48,6 +51,31 @@ function InputOutput() {
       setOutput("Error: Unable to fetch result from the server");
     }
   };
+
+  const get_model_stats = async () => {
+    const backendUrl = "https://nice-glacier-4faaaf110eb04d14ac26b47d0a782e61.azurewebsites.net/get-stats";
+
+    try {
+      const response = await fetch(backendUrl, {
+        method: 'POST',
+        headers: {
+          "Content-Type": "application/json", 
+        },
+        body: JSON.stringify({model: model})
+      });
+
+      if (!response.ok) {
+        throw new Error("HTTP error! status: ${response.status");
+      }
+      const jsonResponse = await response.json();
+      setAccuracy(jsonResponse['accuracy']);
+      setPrecision(jsonResponse['precision']);
+      setRecall(jsonResponse['recall']);
+      setF1(jsonResponse['f1']);
+    } catch (error) {
+      console.error("Error connecting to backend:", error);
+    }
+  }
 
   return (
     <div className="input-output"> {/* Add the class here */}
@@ -94,7 +122,7 @@ function InputOutput() {
 
   
         <div className="output-container">
-            <Stats accuracy={85} precision={65} recall={20} f1={0.6} />
+            <Stats accuracy={accuracy} precision={precision} recall={recall} f1={f1} />
             <div className="model-switcher">
                 <button className={`text ${model === "SVM" ? "pressed" : ""}`} onClick={() => setModel("SVM")}>
                   SVM
