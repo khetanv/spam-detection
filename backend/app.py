@@ -3,7 +3,6 @@ from flask_cors import CORS
 import joblib
 from sklearn.svm import SVC
 from Preprocessing import preprocess_and_vectorize
-import tensorflow as tf
 import os
 import numpy as np
 import nltk
@@ -14,7 +13,7 @@ nltk.download('wordnet')
 SVM = joblib.load("svm.pkl")
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/*": {"origins": "*"}})
 
 @app.route('/predict', methods=['POST'])
 def classify_text():
