@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Input from "./Input.jsx";
 import Delete from './delete.jsx';
 
@@ -13,6 +13,20 @@ function InputOutput() {
 
   const [showInfo, setShowInfo] = useState(false);
 
+
+  // Define global key values
+  const TEXT_INPUT_KEY = 1;
+  const LINK_INPUT_KEY = 2;
+
+  // Declare keyValue as a state variable
+  const [keyValue, setKeyValue] = useState(TEXT_INPUT_KEY); // Default is TEXT_INPUT_KEY
+
+  // Update keyValue whenever activeInput changes
+  useEffect(() => {
+    setKeyValue(activeInput === "text" ? TEXT_INPUT_KEY : LINK_INPUT_KEY);
+  }, [activeInput]);
+
+
   const handleDelete = () => {
     setInputValue(""); // Clear input when delete is pressed
     console.log("Delete button clicked");  // Debugging
@@ -23,8 +37,18 @@ function InputOutput() {
 
   const handleSubmit = async () => {
     setShowInfo(true); // Show the pop-up when clicking the button
+    const backendUrl2 = "https://group11spamapi-bbbjfpdkhpd3g9ev.westeurope-01.azurewebsites.net/predict";
+    const backendUrl3 = "https://group11spamapi-bbbjfpdkhpd3g9ev.westeurope-01.azurewebsites.net/predict2";
 
-    const backendUrl = "https://nice-glacier-4faaaf110eb04d14ac26b47d0a782e61.azurewebsites.net/predict";
+    // Declare backendUrl outside of the conditional block
+    let backendUrl;
+
+    // Set the backend URL based on keyValue_switch
+    if (keyValue === TEXT_INPUT_KEY) {
+      backendUrl = backendUrl2;
+    } else {
+      backendUrl = backendUrl3;
+    }
 
     try {
       const response = await fetch(backendUrl, {
@@ -64,6 +88,7 @@ function InputOutput() {
             {activeInput === "text" ? (
                 <Input
                     placeholder="Type here to check for spam"
+                    keyValue = {TEXT_INPUT_KEY}
                     userInput={inputValue}  
                     setUserInput={setInputValue} 
                     onChange={(e) => setInputValue(e.target.value)} // Update input value
@@ -71,6 +96,7 @@ function InputOutput() {
             ) : (
                 <Input
                     placeholder="Enter Twitter Link to check for spam"
+                    keyValue = {LINK_INPUT_KEY}
                     userInput={inputValue}  
                     setUserInput={setInputValue} 
                     onChange={(e) => setInputValue(e.target.value)} // Update input value
@@ -90,7 +116,7 @@ function InputOutput() {
 
   
         <div className="output-container">
-            <Stats accuracy={85} precision={65} recall={20} f1={0.6} />
+            <Stats accuracy={85} precision={65} recall={100} f1={0.6} />
             <h2>
                 {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
             </h2>
