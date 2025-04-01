@@ -23,7 +23,7 @@ function InputOutput() {
   const handleSubmit = async () => {
     setShowInfo(true); // Show the pop-up when clicking the button
 
-    const backendUrl = "https://nice-glacier-4faaaf110eb04d14ac26b47d0a782e61.azurewebsites.net/predict";
+    const backendUrl = "http://127.0.0.1:5000/predict";
 
     try {
       const response = await fetch(backendUrl, {

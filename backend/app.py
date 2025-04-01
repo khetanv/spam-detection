@@ -13,8 +13,6 @@ nltk.download('wordnet')
 
 # Load the trained spam detection model
 svm = joblib.load("svm.pkl")
-cnn = tf.keras.models.load_model("cnn.keras")
-tokenizer = joblib.load("cnn_model_info.pkl")["tokenizer"]
 
 app = Flask(__name__)
 CORS(app)
@@ -27,7 +25,6 @@ def classify_text():
         return jsonify({"error": "No input provided"}), 400
 
     input_text = data['text']
-    input_model = data['model']
     model = svm
     embedded_text = preprocess_and_vectorize(input_text)
     embedded_text = embedded_text.reshape(1, -1)
