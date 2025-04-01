@@ -1,18 +1,19 @@
 import { useState } from "react";
 import Input from "./Input.jsx";
-import Delete from './delete.jsx'
+import Delete from './delete.jsx';
 
-//import SusBox from './Error-Box.jsx';
+import Stats from './Stats.jsx';
+
+import SusBox from './Error-Box.jsx';
 
 function InputOutput() {
   const [activeInput, setActiveInput] = useState("text");
   const [inputValue, setInputValue] = useState(""); // Store input value
   const [output, setOutput] = useState("");
-
-  //const [showInfo, setShowInfo] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
 
   const handleDelete = () => {
-    // setInputValue(""); // Clear input when delete is pressed
+    setInputValue(""); // Clear input when delete is pressed
     console.log("Delete button clicked");  // Debugging
     setInputValue("");  // Clear input
     setOutput("");  // Optional: Clear output
@@ -20,7 +21,7 @@ function InputOutput() {
 
 
   const handleSubmit = async () => {
-    //setShowInfo(true); // Show the pop-up when clicking the button
+    setShowInfo(true); // Show the pop-up when clicking the button
 
     const backendUrl = "https://group11spamapi-bbbjfpdkhpd3g9ev.westeurope-01.azurewebsites.net/predict";
 
@@ -32,7 +33,7 @@ function InputOutput() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ text: inputValue }),
+        body: JSON.stringify({ text: inputValue}),
       });
 
       if (!response.ok) {
@@ -54,10 +55,12 @@ function InputOutput() {
             
             <div className="switch-buttons">
                 <button className={`text ${activeInput === "text" ? "pressed" : ""}`}  
-                    onClick={() => setActiveInput("text")}>Text
+                    onClick={() => setActiveInput("text")}>
+                      Text
                 </button>
                 <button className={`twitter ${activeInput === "twitter" ? "pressed" : ""}`} 
-                    onClick={() => setActiveInput("twitter")}>Twitter
+                    onClick={() => setActiveInput("twitter")}>
+                      Twitter
                 </button>
             </div>
 
@@ -83,20 +86,14 @@ function InputOutput() {
               <button className="enter-button" type="submit" onClick={handleSubmit}>Predict</button>
 
               {/* Show the Info component when showInfo is true */}
-              {/* {showInfo && <SusBox onClose={() => setShowInfo(false)} />} */}
+              {showInfo && <SusBox onClose={() => setShowInfo(false)} />}
             </div>
 
         </div>
 
-        
-        {/* <Delete onDelete={handleDelete} />
-
-        <div className="switch-buttons">
-            <button className="text" onClick={() => setActiveInput("text")}>Text</button>
-            <button className="twitter" onClick={() => setActiveInput("twitter")}>Twitter</button>
-        </div> */}
-
+  
         <div className="output-container">
+            <Stats accuracy={0.7} precision={0.1} recall={0.5} f1={1} />
             <h2>
                 {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
             </h2>
