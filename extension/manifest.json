@@ -4,6 +4,9 @@
   "version": "1.0",
   "description": "Check if selected text is spam.",
   "permissions": ["contextMenus", "storage", "activeTab"],
+"host_permissions": [
+  "https://group11spamapi-bbbjfpdkhpd3g9ev.westeurope-01.azurewebsites.net/*"
+],
   "background": {
     "service_worker": "background.js"
   },

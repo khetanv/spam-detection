@@ -7,7 +7,6 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split
 from nltk.stem import WordNetLemmatizer
 import pandas as pd
-from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 
 #Text Preprocessing

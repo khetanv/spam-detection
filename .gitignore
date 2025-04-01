@@ -25,6 +25,8 @@ backend/vevn310/
 *.sw?
 __pycache__/
 *.pyc
+venv/
+
 
 
 # Model dependencies and data

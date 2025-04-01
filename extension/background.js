@@ -11,7 +11,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
         let selectedText = info.selectionText;
 
         try {
-            let response = await fetch("http://127.0.0.1:5000/predict", {
+            let response = await fetch("https://group11spamapi-bbbjfpdkhpd3g9ev.westeurope-01.azurewebsites.net/predict", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ text: selectedText })
