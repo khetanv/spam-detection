@@ -3,7 +3,7 @@ import re
 import tweepy
 
 # Get credentials from environment variables
-bearer_token = os.getenv("TWITTER_BEARER_TOKEN")
+bearer_token = 'AAAAAAAAAAAAAAAAAAAAAJBPzAEAAAAAZbMyhYgdlXXG7eRxVKULuRDAzmw%3DQIUrFg2LhPeWmqLLGMsL0NbUzDMi4eTbBbqQ3qW7837wXbIUac' #os.getenv("TWITTER_BEARER_TOKEN") 
 
 #print(f"Bearer Token: {bearer_token}")  # For debugging
 

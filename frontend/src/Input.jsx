@@ -20,6 +20,7 @@ Input.propTypes = {
     placeholder: PropTypes.string, // Ensures placeholder is a string
     userInput: PropTypes.string.isRequired,
     setUserInput: PropTypes.func.isRequired,
+    keyValue: PropTypes.integer,
 };
 
 Input.defaultProps = {
