@@ -9,12 +9,7 @@ import SusBox from './Error-Box.jsx';
 function InputOutput() {
   const [activeInput, setActiveInput] = useState("text");
   const [inputValue, setInputValue] = useState(""); // Store input value
-  const [model, setModel] = useState("SVM");
   const [output, setOutput] = useState("");
-  const [accuracy, setAccuracy] = useState(0);
-  const [precision, setPrecision] = useState(0);
-  const [recall, setRecall] = useState(0);
-  const [f1, setF1] = useState(0);
   const [showInfo, setShowInfo] = useState(false);
 
   const handleDelete = () => {
@@ -36,8 +31,7 @@ function InputOutput() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ text: inputValue,
-                               model: model }),
+        body: JSON.stringify({ text: inputValue}),
       });
 
       if (!response.ok) {
@@ -51,31 +45,6 @@ function InputOutput() {
       setOutput("Error: Unable to fetch result from the server");
     }
   };
-
-  const get_model_stats = async () => {
-    const backendUrl = "https://nice-glacier-4faaaf110eb04d14ac26b47d0a782e61.azurewebsites.net/get-stats";
-
-    try {
-      const response = await fetch(backendUrl, {
-        method: 'POST',
-        headers: {
-          "Content-Type": "application/json", 
-        },
-        body: JSON.stringify({model: model})
-      });
-
-      if (!response.ok) {
-        throw new Error("HTTP error! status: ${response.status");
-      }
-      const jsonResponse = await response.json();
-      setAccuracy(jsonResponse['accuracy']);
-      setPrecision(jsonResponse['precision']);
-      setRecall(jsonResponse['recall']);
-      setF1(jsonResponse['f1']);
-    } catch (error) {
-      console.error("Error connecting to backend:", error);
-    }
-  }
 
   return (
     <div className="input-output"> {/* Add the class here */}
@@ -122,15 +91,7 @@ function InputOutput() {
 
   
         <div className="output-container">
-            <Stats accuracy={accuracy} precision={precision} recall={recall} f1={f1} />
-            <div className="model-switcher">
-                <button className={`text ${model === "SVM" ? "pressed" : ""}`} onClick={() => setModel("SVM")}>
-                  SVM
-                </button>
-                <button className={`twitter ${model === "CNN" ? "pressed" : ""}`} onClick={() => setModel("CNN")}> 
-                  CNN
-                </button>
-            </div>
+            <Stats accuracy={0.7} precision={0.1} recall={0.5} f1={1} />
             <h2>
                 {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
             </h2>

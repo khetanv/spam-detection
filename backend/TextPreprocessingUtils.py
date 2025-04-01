@@ -49,7 +49,7 @@ def vectorize_text_data(data_csv_path):
     # Initialize the TF-IDF Vectorizer
     print("Vectorizing text data with TF-IDF...")
     tfidf_vectorizer = TfidfVectorizer(
-        max_features=1000,     # Increased vocab size
+        max_features=200,     # Increased vocab size
         min_df=2,              # Include rarer but not super-rare terms
         max_df=0.85,           # Exclude overly common terms
         ngram_range=(1, 2)     # Use unigrams and bigrams
@@ -72,7 +72,7 @@ def vectorize_text_data(data_csv_path):
 
 
 
-def preprocess_for_cnn(texts, tokenizer, maxlen=1000):
+def preprocess_for_cnn(texts, tokenizer, maxlen=200):
     """
     Preprocess a list of raw text strings for CNN model input.
 
