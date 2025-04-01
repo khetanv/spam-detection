@@ -21,7 +21,6 @@ function Sustainability() {
 A recent study done by Luccioni et. al (2024) demonstrates that task-specific models like ours, are orders of magnitude more energy efficient than large general-purpose models. By using an optimised Support Vector Machine a lightweight and highly efficient model for text classification, we dramatically reduce computational cost per prediction, especially compared to multi-modal models like Chat GPT
 
 https://dl.acm.org/doi/10.1145/3630106.3658542</li>
-          <li> </li>
         </ul>
 
         <h2>Hosting with a conscience</h2>
