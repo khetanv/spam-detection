@@ -56,7 +56,8 @@ function InputOutput() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ text: inputValue }),
+        body: JSON.stringify({ text: inputValue,
+                               model: model }),
       });
 
       if (!response.ok) {
@@ -78,10 +79,12 @@ function InputOutput() {
             
             <div className="switch-buttons">
                 <button className={`text ${activeInput === "text" ? "pressed" : ""}`}  
-                    onClick={() => setActiveInput("text")}>Text
+                    onClick={() => setActiveInput("text")}>
+                      Text
                 </button>
                 <button className={`twitter ${activeInput === "twitter" ? "pressed" : ""}`} 
-                    onClick={() => setActiveInput("twitter")}>Twitter
+                    onClick={() => setActiveInput("twitter")}>
+                      Twitter
                 </button>
             </div>
 

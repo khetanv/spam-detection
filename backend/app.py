@@ -12,6 +12,7 @@ nltk.download('wordnet')
 
 # Load the trained spam detection model
 SVM = joblib.load("svm.pkl")
+CNN = joblib.load("cnn.pkl")
 
 app = Flask(__name__)
 CORS(app)
@@ -24,9 +25,11 @@ def classify_text():
         return jsonify({"error": "No input provided"}), 400
 
     input_text = data['text']
-    embedded_text = preprocess_and_vectorize(input_text)
+    input_model = data['model']
+    model = SVM if input_model == "SVM" else CNN
+    embedded_text = preprocess_and_vectorize(input_text) if input_model == "SVM" else input_text
 
-    prediction = SVM.predict(embedded_text.reshape(1,-1))
+    prediction = model.predict(embedded_text.reshape(1,-1))
     print(prediction)
     predicted_class = 0 if prediction[0] == 0 else 1
 
