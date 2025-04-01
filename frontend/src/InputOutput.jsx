@@ -14,9 +14,9 @@ function InputOutput() {
   const [showInfo, setShowInfo] = useState(false);
 
 
-  // Define global key values
+  // Define global key values needed for switch
   const TEXT_INPUT_KEY = 1;
-  const LINK_INPUT_KEY = 2;
+  const LINK_INPUT_KEY = 2; 
 
   // Declare keyValue as a state variable
   const [keyValue, setKeyValue] = useState(TEXT_INPUT_KEY); // Default is TEXT_INPUT_KEY
