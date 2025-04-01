@@ -71,3 +71,5 @@ Start the Frontend Development Server
     npm run dev
 
 The frontend should be running at http://localhost:3000.
+
+

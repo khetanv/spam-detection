@@ -23,7 +23,9 @@ function InputOutput() {
   const handleSubmit = async () => {
     setShowInfo(true); // Show the pop-up when clicking the button
 
-    const backendUrl = "http://127.0.0.1:5000/predict";
+    const backendUrl = "https://group11spamapi-bbbjfpdkhpd3g9ev.westeurope-01.azurewebsites.net/predict";
+
+    console.log("Submitting:", inputValue);
 
     try {
       const response = await fetch(backendUrl, {
