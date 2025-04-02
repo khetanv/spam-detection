@@ -53,6 +53,8 @@ function Stats(props) {
         </div>
         
     </div>
+    {/* )} */}
+
       <img
         src={info}
         alt="Info"
