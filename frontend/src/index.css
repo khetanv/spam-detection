@@ -124,7 +124,6 @@ background-color: var(--button-switch) !important; /* Change color to indicate i
 color: var(--text-switch) !important;
 }
 
-
 /* Code for Delete Button */
 .delete-button {
 top: -60px;

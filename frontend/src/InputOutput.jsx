@@ -105,7 +105,7 @@ function InputOutput() {
       </div>
 
       <div className="output-container">
-        <Stats accuracy={85} precision={65} recall={100} f1={0.6} />
+        <Stats accuracy={74} precision={35} recall={66} f1={0.46} />
         <h2>
           {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
         </h2>
