@@ -7,7 +7,7 @@ from backend.TextPreprocessingUtils import vectorize_text_data
 
 xtrain, xtest, ytrain, ytest = vectorize_text_data("model/data/raw_data.csv")
 
-params_grid = {'C': [0.1, 1, 10, 100],
+params_grid = {'C': [1, 10, 100],
                'gamma': [0.001, 0.01, 0.1, 0.5]}
 
 grid_clf = GridSearchCV(SVC(class_weight='balanced', kernel='rbf'), param_grid=params_grid)
