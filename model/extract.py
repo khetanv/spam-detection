@@ -10,13 +10,13 @@ import random
 data = []
 
 with open("model/data/legitimate_english_tweets.txt", encoding="utf-8") as ham:
-    for x in range(400000):
+    for x in range(200000):
         line = ham.readline()
         results = re.split("	", line)
         data.append([results[2], 0])
 
 with open("model/data/english_spam_tweets.txt", encoding="utf-8") as spam:
-    for x in range(400000):
+    for x in range(200000):
         line = spam.readline()
         results = re.split("	", line)
         data.append([results[2], 1])
