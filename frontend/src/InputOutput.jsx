@@ -65,53 +65,60 @@ function InputOutput() {
   };
 
   return (
-    <div className="input-output">
-      <div className="input-container">
-        <div className="switch-buttons">
-          <button className={`text ${activeInput === "text" ? "pressed" : ""}`}  
-            onClick={() => setActiveInput("text")}>
-              Text
-          </button>
-          <button className={`twitter ${activeInput === "twitter" ? "pressed" : ""}`} 
-            onClick={() => setActiveInput("twitter")}>
-              Twitter
-          </button>
+    <div className="input-output"> {/* Add the class here */}
+
+        <div className="input-container">
+            
+            <div className="switch-buttons">
+                <button className={`text ${activeInput === "text" ? "pressed" : ""}`}  
+                    onClick={() => setActiveInput("text")}>
+                      Text
+                </button>
+                <button className={`twitter ${activeInput === "twitter" ? "pressed" : ""}`} 
+                    onClick={() => setActiveInput("twitter")}>
+                      Twitter
+                </button>
+            </div>
+
+            {activeInput === "text" ? (
+                <Input
+                    placeholder="Type here to check for spam"
+                    keyValue = {TEXT_INPUT_KEY}
+                    userInput={inputValue}  
+                    setUserInput={setInputValue} 
+                    onChange={(e) => setInputValue(e.target.value)} // Update input value
+                />
+            ) : (
+                <Input
+                    placeholder="Enter Twitter Link to check for spam"
+                    keyValue = {LINK_INPUT_KEY}
+                    userInput={inputValue}  
+                    setUserInput={setInputValue} 
+                    onChange={(e) => setInputValue(e.target.value)} // Update input value
+                />
+            )}
+
+            <Delete onDelete={handleDelete} />
+
+            <div>
+              <button className="enter-button" type="submit" onClick={handleSubmit}>Predict</button>
+
+              {/* Show the Info component when showInfo is true */}
+              {showInfo && <SusBox onClose={() => setShowInfo(false)} />}
+            </div>
+
         </div>
 
-        {activeInput === "text" ? (
-          <Input
-            placeholder="Type here to check for spam"
-            keyValue={TEXT_INPUT_KEY}
-            userInput={inputValue}  
-            setUserInput={setInputValue} 
-            onChange={(e) => setInputValue(e.target.value)} 
-          />
-        ) : (
-          <Input
-            placeholder="Enter Twitter Link to check for spam"
-            keyValue={LINK_INPUT_KEY}
-            userInput={inputValue}  
-            setUserInput={setInputValue} 
-            onChange={(e) => setInputValue(e.target.value)} 
-          />
-        )}
-
-        <Delete onDelete={handleDelete} />
-
-        <div>
-          <button className="enter-button" type="submit" onClick={handleSubmit}>Predict</button>
-          {showInfo && <SusBox onClose={() => setShowInfo(false)} />}
+  
+        <div className="output-container">
+            <Stats accuracy={85} precision={65} recall={100} f1={0.6} />
+            <h2>
+                {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
+            </h2>
         </div>
-      </div>
-
-      <div className="output-container">
-        <Stats accuracy={85} precision={65} recall={100} f1={0.6} />
-        <h2>
-          {output === 1 ? "This message is spam!" : output === 0 ? "This message is not spam" : "Waiting for input..."}
-        </h2>
-      </div>
     </div>
-  );
+);
 }
+
 
 export default InputOutput;

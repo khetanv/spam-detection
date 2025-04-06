@@ -4,6 +4,7 @@ import joblib
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_selection import SelectKBest
 from sklearn.model_selection import train_test_split
 from nltk.stem import WordNetLemmatizer
 import pandas as pd
