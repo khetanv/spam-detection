@@ -35,8 +35,8 @@ function About() {
         <ul>
           <li>React.js (Frontend)</li>
           <li>Flask (Backend)</li>
-          <li>TensorFlow, PyTorch, NLTK, SpaCy (ML & NLP)</li>
-          <li>MongoDB (Database)</li>
+          <li>Scikit-learn, NLTK (ML & NLP)</li>
+          <li>Pandas (Data Storage)</li>
           <li>Microsoft Azure (Deployment)</li>
         </ul>
       </div>

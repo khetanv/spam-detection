@@ -2,7 +2,7 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import joblib
 from sklearn.svm import SVC
-from Preprocessing import preprocess_and_vectorize
+from TextPreprocessingUtils import preprocess_text
 import os
 import numpy as np
 import nltk
@@ -24,7 +24,7 @@ def classify_text():
 
     input_text = data['text']
     prediction = svm.predict([input_text])
-    print(prediction)
+    print(prediction[0])
     predicted_class = 0 if prediction[0] == 0 else 1
 
     return jsonify(predicted_class)
@@ -47,8 +47,7 @@ def classify_twitter_link():
         print(f"Error extracting tweet text: {e}")
         return jsonify({"error": str(e)}), 500
 
-    embedded_text = preprocess_and_vectorize(tweet_text)
-    prediction = svm.predict(embedded_text.reshape(1, -1))
+    prediction = svm.predict(tweet_text)
     predicted_class = 0 if prediction[0] == 0 else 1
 
     return jsonify(predicted_class)
