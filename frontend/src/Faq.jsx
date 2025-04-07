@@ -8,10 +8,6 @@ function Faq() {
     <>
       <div className="about-container">
         <h1>FAQ</h1>
-        <p>
-          Questions about our project:
-        </p>
-
         <h2>What do we identify as spam?</h2>
         <ul>
           <li>Spam is any kind of unwanted, unsolicited digital communication that gets sent out in bulk.  </li>
