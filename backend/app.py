@@ -47,7 +47,7 @@ def classify_twitter_link():
         print(f"Error extracting tweet text: {e}")
         return jsonify({"error": str(e)}), 500
 
-    prediction = svm.predict(tweet_text)
+    prediction = svm.predict([tweet_text])
     predicted_class = 0 if prediction[0] == 0 else 1
 
     return jsonify(predicted_class)
