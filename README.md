@@ -2,8 +2,8 @@
 This project is developed as part of the SwEng 2025 module (CSU22013-CSU33013) with Microsoft.
 
 
-Project progress and management information is available at 
-[Download Management Info.zip](GROUP_11_INFO.zip)
+Check out our project progress and management information ->
+https://sweng-group11.notion.site/
 
 Team Members:
 - Elizabeth O'Sullivan (team lead/ documentation)
