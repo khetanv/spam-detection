@@ -35,3 +35,12 @@ tf-env/
 model/data/
 /.venv/
 /venv/
+backend/venv310/
+svm.pkl
+*.dylib
+*.so
+*.pkl
+*.h5
+*.keras
+model/data/
+data/
